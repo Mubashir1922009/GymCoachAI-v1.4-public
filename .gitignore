@@ -1,0 +1,44 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Downloaded research documents (keep only the approved bundled source tracked)
+data/pdfs/**/*.pdf
+!data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf
+
+# Generated vector database, evaluation reports, and logs
+vector_db/
+evaluation_reports/
+logs/
+
+# Local SQLite databases
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.db-journal
+data/*.sqlite
+data/*.sqlite3
+data/knowledge_index_manifest.json
+
+# Editor and operating-system files
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,69 @@
+name: offline-release-gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gymcoachai-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHON_DOTENV_DISABLED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      OPENROUTER_API_KEY: ""
+      TAVILY_API_KEY: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.6"
+          cache: pip
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Full offline suite
+        run: python -m unittest discover -s tests -p "test_*.py" -q
+      - name: Runtime and release checks
+        run: |
+          python -m core.runtime
+          python -m core.release_check
+          python -m core.evaluation_runner status
+      - name: Compile repository Python
+        run: python -m compileall -q -x '(^|/)(\.venv|vector_db|node_modules|\.next|logs|evaluation_reports)(/|$)' .
+
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    env:
+      GYMCOACH_API_URL: https://api.invalid.example
+      GYMCOACH_PROXY_SHARED_SECRET: ci-only-placeholder-not-a-live-secret-123456
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Reproducible install
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Strict TypeScript
+        run: npm run typecheck
+      - name: Production build
+        run: npm run build
+      - name: Production dependency audit
+        run: npm run audit:production

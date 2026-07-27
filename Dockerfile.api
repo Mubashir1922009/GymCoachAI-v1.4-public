@@ -1,0 +1,42 @@
+FROM python:3.14.6-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHON_DOTENV_DISABLED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PIP_NO_CACHE_DIR=1
+
+WORKDIR /app
+
+RUN addgroup --system gymcoach \
+    && adduser --system --ingroup gymcoach --home /nonexistent gymcoach
+
+COPY requirements.txt .
+RUN python -m pip install --no-cache-dir -r requirements.txt
+
+COPY api ./api
+COPY app ./app
+COPY config ./config
+COPY core ./core
+COPY data/evaluations ./data/evaluations
+COPY data/knowledge_sources.json ./data/knowledge_sources.json
+COPY data/research_pack.json ./data/research_pack.json
+COPY data/pdfs/LICENSES.md ./data/pdfs/LICENSES.md
+COPY data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf ./data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf
+COPY prompts ./prompts
+COPY storage ./storage
+COPY tools ./tools
+
+RUN mkdir -p /var/lib/gymcoach/data/pdfs /var/lib/gymcoach/vector_db /var/lib/gymcoach/huggingface \
+    && cp /app/data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf /var/lib/gymcoach/data/pdfs/ \
+    && chown -R gymcoach:gymcoach /var/lib/gymcoach
+
+USER gymcoach
+
+ENV GYMCOACH_RUNTIME_DATA_DIR=/var/lib/gymcoach/data \
+    GYMCOACH_VECTOR_DB_DIR=/var/lib/gymcoach/vector_db \
+    HF_HOME=/var/lib/gymcoach/huggingface
+
+EXPOSE 8000
+
+CMD ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]

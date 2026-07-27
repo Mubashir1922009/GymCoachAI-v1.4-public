@@ -1,0 +1,662 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "source_id": "physical-fitness-self-efficacy-quality-2020",
+      "relative_path": "Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf",
+      "title": "Physical Fitness, Exercise Self-Efficacy, and Quality of Life in Adulthood: A Systematic Review",
+      "publisher": "MDPI — International Journal of Environmental Research and Public Health",
+      "publication_year": 2020,
+      "category": "general_fitness",
+      "populations": [
+        "adults"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://www.mdpi.com/1660-4601/17/17/6343",
+      "download_urls": [],
+      "doi": "10.3390/ijerph17176343",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "f0eb363c653e5a181c4ff77d12669fde3df3c11931f9c5c9c8a47bface30a295",
+      "bundled": true,
+      "notes": "Existing project PDF. Adult quality-of-life evidence; not youth-specific."
+    },
+    {
+      "source_id": "physical-activity-guidelines-americans-2018",
+      "relative_path": "general_fitness/Physical_Activity_Guidelines_2nd_Edition_2018.pdf",
+      "title": "Physical Activity Guidelines for Americans, 2nd edition",
+      "publisher": "U.S. Department of Health and Human Services",
+      "publication_year": 2018,
+      "category": "general_fitness",
+      "populations": [
+        "children",
+        "adolescents",
+        "adults",
+        "older_adults"
+      ],
+      "evidence_type": "government_guidance",
+      "source_url": "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines",
+      "download_urls": [
+        "https://odphp.health.gov/sites/default/files/2019-09/Physical_Activity_Guidelines_2nd_edition.pdf"
+      ],
+      "doi": "",
+      "license_name": "Public domain (U.S. federal government work)",
+      "license_url": "https://www.usa.gov/government-copyright",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Authoritative federal physical-activity guidance across age groups."
+    },
+    {
+      "source_id": "dietary-guidelines-americans-2025-2030",
+      "relative_path": "nutrition_general/Dietary_Guidelines_for_Americans_2025-2030.pdf",
+      "title": "Dietary Guidelines for Americans, 2025–2030",
+      "publisher": "U.S. Department of Agriculture and U.S. Department of Health and Human Services",
+      "publication_year": 2026,
+      "category": "nutrition_general",
+      "populations": [
+        "children",
+        "adolescents",
+        "adults",
+        "older_adults"
+      ],
+      "evidence_type": "government_guidance",
+      "source_url": "https://realfood.gov/",
+      "download_urls": [
+        "https://cdn.realfood.gov/DGA.pdf"
+      ],
+      "doi": "",
+      "license_name": "Public domain (U.S. federal government work)",
+      "license_url": "https://www.dietaryguidelines.gov/policy-and-links",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "General healthy-eating guidance. The app must avoid rigid dieting advice for minors."
+    },
+    {
+      "source_id": "youth-resistance-training-umbrella-review-2020",
+      "relative_path": "teen_training/Youth_Resistance_Training_Umbrella_Review_2020.pdf",
+      "title": "Effects of Resistance Training on Physical Fitness in Healthy Children and Adolescents: An Umbrella Review",
+      "publisher": "Sports Medicine — Springer Nature",
+      "publication_year": 2020,
+      "category": "teen_training",
+      "populations": [
+        "children",
+        "adolescents",
+        "teen_athletes"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575465/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC7575465?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7575465/pdf/"
+      ],
+      "doi": "10.1007/s40279-020-01327-3",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Youth resistance-training evidence; limitations and supervision requirements must remain visible."
+    },
+    {
+      "source_id": "autoregulation-strength-hypertrophy-review-2022",
+      "relative_path": "strength/Autoregulation_Strength_Hypertrophy_Review_2022.pdf",
+      "title": "The Effect of Load and Volume Autoregulation on Muscular Strength and Hypertrophy: A Systematic Review and Meta-Analysis",
+      "publisher": "Sports Medicine - Open — Springer Nature",
+      "publication_year": 2022,
+      "category": "strength",
+      "populations": [
+        "adults",
+        "resistance_trained"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8762534/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC8762534?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8762534/pdf/"
+      ],
+      "doi": "10.1186/s40798-021-00406-7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Adult autoregulation evidence; not automatically generalised to minors or beginners."
+    },
+    {
+      "source_id": "who-physical-activity-sedentary-guidelines-2020",
+      "relative_path": "general_fitness/WHO_Physical_Activity_Sedentary_Behaviour_Guidelines_2020.pdf",
+      "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour",
+      "publisher": "World Health Organization",
+      "publication_year": 2020,
+      "category": "general_fitness",
+      "populations": [
+        "children",
+        "adolescents",
+        "adults",
+        "older_adults",
+        "pregnant_postpartum",
+        "disability"
+      ],
+      "evidence_type": "clinical_guideline",
+      "source_url": "https://www.who.int/publications/i/item/9789240015128",
+      "download_urls": [
+        "https://iris.who.int/server/api/core/bitstreams/faa83413-d89e-4be9-bb01-b24671aef7ca/content"
+      ],
+      "doi": "",
+      "license_name": "CC BY-NC-SA 3.0 IGO",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Book-length global guideline covering activity and sedentary behaviour across the life course."
+    },
+    {
+      "source_id": "who-physical-activity-evidence-profiles-2020",
+      "relative_path": "general_fitness/WHO_Physical_Activity_Evidence_Profiles_2020.pdf",
+      "title": "WHO Guidelines on Physical Activity and Sedentary Behaviour: Web Annex Evidence Profiles",
+      "publisher": "World Health Organization",
+      "publication_year": 2020,
+      "category": "general_fitness",
+      "populations": [
+        "children",
+        "adolescents",
+        "adults",
+        "older_adults",
+        "pregnant_postpartum",
+        "disability"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://www.who.int/publications/i/item/9789240015111",
+      "download_urls": [
+        "https://iris.who.int/server/api/core/bitstreams/2e41f4b8-b47f-4e46-824a-a0b5b3b7000e/content"
+      ],
+      "doi": "",
+      "license_name": "CC BY-NC-SA 3.0 IGO",
+      "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Book-length evidence profiles used to develop the WHO guideline."
+    },
+    {
+      "source_id": "pagac-scientific-report-2018",
+      "relative_path": "general_fitness/PAGAC_Scientific_Report_2018.pdf",
+      "title": "2018 Physical Activity Guidelines Advisory Committee Scientific Report",
+      "publisher": "U.S. Department of Health and Human Services",
+      "publication_year": 2018,
+      "category": "general_fitness",
+      "populations": [
+        "children",
+        "adolescents",
+        "adults",
+        "older_adults"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://odphp.health.gov/our-work/nutrition-physical-activity/physical-activity-guidelines/current-guidelines/scientific-report",
+      "download_urls": [
+        "https://odphp.health.gov/sites/default/files/2019-09/PAG_Advisory_Committee_Report.pdf"
+      ],
+      "doi": "",
+      "license_name": "Public domain (U.S. federal government work)",
+      "license_url": "https://www.usa.gov/government-copyright",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Book-length scientific report underpinning the U.S. physical-activity guidelines."
+    },
+    {
+      "source_id": "resistance-training-variables-hypertrophy-umbrella-2022",
+      "relative_path": "hypertrophy/Resistance_Training_Variables_Hypertrophy_Umbrella_2022.pdf",
+      "title": "Resistance Training Variables for Optimization of Muscle Hypertrophy: An Umbrella Review",
+      "publisher": "Frontiers in Sports and Active Living",
+      "publication_year": 2022,
+      "category": "hypertrophy",
+      "populations": [
+        "adults",
+        "resistance_trained"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9302196/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC9302196?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9302196/pdf/"
+      ],
+      "doi": "10.3389/fspor.2022.949021",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Umbrella review; source limitations and uncertainty should be preserved."
+    },
+    {
+      "source_id": "free-weight-vs-machine-meta-2023",
+      "relative_path": "exercise_substitutions/Free_Weight_vs_Machine_Meta_2023.pdf",
+      "title": "Effect of Free-Weight vs. Machine-Based Strength Training on Maximal Strength, Hypertrophy and Jump Performance: A Systematic Review and Meta-Analysis",
+      "publisher": "BMC Sports Science, Medicine and Rehabilitation — Springer Nature",
+      "publication_year": 2023,
+      "category": "exercise_substitutions",
+      "populations": [
+        "adults",
+        "beginners",
+        "resistance_trained"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10426227/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC10426227?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10426227/pdf/"
+      ],
+      "doi": "10.1186/s13102-023-00713-4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Supports evidence-based substitutions between free weights and machines while preserving goal and movement specificity."
+    },
+    {
+      "source_id": "low-high-load-fiber-hypertrophy-meta-2020",
+      "relative_path": "hypertrophy/Low_High_Load_Fiber_Hypertrophy_Meta_2020.pdf",
+      "title": "The Effects of Low-Load Vs. High-Load Resistance Training on Muscle Fiber Hypertrophy: A Meta-Analysis",
+      "publisher": "Frontiers in Physiology",
+      "publication_year": 2020,
+      "category": "hypertrophy",
+      "populations": [
+        "adults"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706639/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC7706639?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706639/pdf/"
+      ],
+      "doi": "10.3389/fphys.2020.579828",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Small evidence base; wide uncertainty must be represented."
+    },
+    {
+      "source_id": "youth-resistance-training-dose-response-2016",
+      "relative_path": "teen_training/Youth_Resistance_Training_Dose_Response_2016.pdf",
+      "title": "Effects and Dose–Response Relationships of Resistance Training on Physical Performance in Youth Athletes: A Systematic Review and Meta-Analysis",
+      "publisher": "British Journal of Sports Medicine / open-access repository",
+      "publication_year": 2016,
+      "category": "teen_training",
+      "populations": [
+        "children",
+        "adolescents",
+        "teen_athletes"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941165/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC4941165?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4941165/pdf/"
+      ],
+      "doi": "10.1136/bjsports-2015-095497",
+      "license_name": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Youth athlete evidence; safe supervision and age-appropriate progression remain mandatory."
+    },
+    {
+      "source_id": "youth-concurrent-training-meta-2018",
+      "relative_path": "teen_training/Youth_Concurrent_Training_Meta_2018.pdf",
+      "title": "The Effects of Concurrent Strength and Endurance Training on Physical Fitness and Athletic Performance in Youth: A Systematic Review and Meta-Analysis",
+      "publisher": "Frontiers in Physiology",
+      "publication_year": 2018,
+      "category": "teen_training",
+      "populations": [
+        "children",
+        "adolescents",
+        "teen_athletes"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6090054/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC6090054?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6090054/pdf/"
+      ],
+      "doi": "10.3389/fphys.2018.01057",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Youth concurrent-training evidence with population-specific caveats."
+    },
+    {
+      "source_id": "youth-resistance-plyometric-review-2018",
+      "relative_path": "teen_training/Youth_Resistance_Plyometric_Review_2018.pdf",
+      "title": "A Systematic Review on the Effects of Resistance and Plyometric Training on Physical Fitness in Youth",
+      "publisher": "Frontiers in Physiology",
+      "publication_year": 2018,
+      "category": "teen_training",
+      "populations": [
+        "children",
+        "adolescents",
+        "teen_athletes"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179270/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC6179270?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6179270/pdf/"
+      ],
+      "doi": "10.3389/fphys.2018.01149",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Comparative youth training evidence; technique and supervision are essential."
+    },
+    {
+      "source_id": "sleep-interventions-athletic-performance-2023",
+      "relative_path": "recovery_sleep/Sleep_Interventions_Athletic_Performance_2023.pdf",
+      "title": "The Impact of Sleep Interventions on Athletic Performance: A Systematic Review",
+      "publisher": "Sports Medicine - Open — Springer Nature",
+      "publication_year": 2023,
+      "category": "recovery_sleep",
+      "populations": [
+        "adults",
+        "athletes"
+      ],
+      "evidence_type": "systematic_review",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354314/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC10354314?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10354314/pdf/"
+      ],
+      "doi": "10.1186/s40798-023-00599-z",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Sleep extension and naps were promising; evidence quality varies."
+    },
+    {
+      "source_id": "sleep-deprivation-sports-performance-meta-2024",
+      "relative_path": "recovery_sleep/Sleep_Deprivation_Sports_Performance_Meta_2024.pdf",
+      "title": "Effects of Acute Sleep Deprivation on Sporting Performance in Athletes: A Systematic Review and Meta-Analysis",
+      "publisher": "Frontiers in Physiology",
+      "publication_year": 2024,
+      "category": "recovery_sleep",
+      "populations": [
+        "adults",
+        "athletes"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11246080/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC11246080?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11246080/pdf/"
+      ],
+      "doi": "10.3389/fphys.2024.1340197",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Acute sleep-loss evidence; not medical sleep-disorder guidance."
+    },
+    {
+      "source_id": "exercise-sleep-quality-meta-2018",
+      "relative_path": "recovery_sleep/Exercise_Sleep_Quality_Meta_2018.pdf",
+      "title": "Exercise Can Improve Sleep Quality: A Systematic Review and Meta-Analysis",
+      "publisher": "Journal of Physiotherapy / open-access repository",
+      "publication_year": 2018,
+      "category": "recovery_sleep",
+      "populations": [
+        "adults"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6045928/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC6045928?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6045928/pdf/"
+      ],
+      "doi": "10.1016/j.jphys.2018.05.003",
+      "license_name": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Evidence quality ranged from very low to moderate."
+    },
+    {
+      "source_id": "concurrent-training-compatibility-meta-2022",
+      "relative_path": "cardio/Concurrent_Training_Compatibility_Meta_2022.pdf",
+      "title": "Compatibility of Concurrent Aerobic and Strength Training for Skeletal Muscle Size and Function: An Updated Systematic Review and Meta-Analysis",
+      "publisher": "Sports Medicine — Springer Nature",
+      "publication_year": 2022,
+      "category": "cardio",
+      "populations": [
+        "adults",
+        "athletes"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC8891239?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8891239/pdf/"
+      ],
+      "doi": "10.1007/s40279-021-01587-7",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Concurrent training evidence; power outcomes may differ from strength and hypertrophy."
+    },
+    {
+      "source_id": "youth-injury-prevention-network-meta-2024",
+      "relative_path": "injuries_limitations/Youth_Injury_Prevention_Network_Meta_2024.pdf",
+      "title": "A Systematic Review and Network Meta-Analysis on the Effectiveness of Exercise-Based Interventions for Reducing Injury Incidence in Youth Team-Sport Players: Part 1",
+      "publisher": "Annals of Medicine — Taylor & Francis",
+      "publication_year": 2024,
+      "category": "injuries_limitations",
+      "populations": [
+        "adolescents",
+        "teen_athletes"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445890/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC11445890?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11445890/pdf/"
+      ],
+      "doi": "10.1080/07853890.2024.2408457",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Youth team-sport injury prevention evidence; not a diagnosis or rehabilitation guide."
+    },
+    {
+      "source_id": "rest-interval-hypertrophy-meta-2024",
+      "relative_path": "strength/Rest_Interval_Hypertrophy_Meta_2024.pdf",
+      "title": "Give It a Rest: A Systematic Review with Bayesian Meta-Analysis on Inter-Set Rest Interval Duration and Muscle Hypertrophy",
+      "publisher": "Sports Medicine - Open — Springer Nature",
+      "publication_year": 2024,
+      "category": "strength",
+      "populations": [
+        "adults",
+        "resistance_trained"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC11349676?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11349676/pdf/"
+      ],
+      "doi": "10.1186/s40798-024-00733-1",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Rest-interval evidence remains limited and should not be turned into rigid universal rules."
+    },
+    {
+      "source_id": "protein-supplementation-resistance-meta-2018",
+      "relative_path": "nutrition_general/Protein_Supplementation_Resistance_Meta_2018.pdf",
+      "title": "A Systematic Review, Meta-Analysis and Meta-Regression of Protein Supplementation on Resistance Training Gains",
+      "publisher": "British Journal of Sports Medicine",
+      "publication_year": 2018,
+      "category": "nutrition_general",
+      "populations": [
+        "adults"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC5867436?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/pdf/"
+      ],
+      "doi": "10.1136/bjsports-2017-097608",
+      "license_name": "CC BY-NC 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Adult evidence. Food-first guidance and individual medical considerations take priority."
+    },
+    {
+      "source_id": "protein-intake-muscle-mass-dose-response-2020",
+      "relative_path": "nutrition_general/Protein_Intake_Muscle_Mass_Dose_Response_2020.pdf",
+      "title": "Dose–Response Relationship Between Protein Intake and Muscle Mass Increase: A Systematic Review and Meta-Analysis",
+      "publisher": "Nutrients — MDPI",
+      "publication_year": 2020,
+      "category": "nutrition_general",
+      "populations": [
+        "adults",
+        "older_adults"
+      ],
+      "evidence_type": "meta_analysis",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7727026/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC7727026?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7727026/pdf/"
+      ],
+      "doi": "10.3390/nu12113641",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Population and baseline-intake differences must be considered."
+    },
+    {
+      "source_id": "issn-protein-exercise-position-2017",
+      "relative_path": "nutrition_general/ISSN_Protein_Exercise_Position_2017.pdf",
+      "title": "International Society of Sports Nutrition Position Stand: Protein and Exercise",
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "publication_year": 2017,
+      "category": "nutrition_general",
+      "populations": [
+        "adults",
+        "athletes"
+      ],
+      "evidence_type": "position_stand",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC5477153?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5477153/pdf/"
+      ],
+      "doi": "10.1186/s12970-017-0177-8",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Sports-nutrition position stand; not a personalised prescription for minors."
+    },
+    {
+      "source_id": "issn-nutrient-timing-position-2017",
+      "relative_path": "nutrition_general/ISSN_Nutrient_Timing_Position_2017.pdf",
+      "title": "International Society of Sports Nutrition Position Stand: Nutrient Timing",
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "publication_year": 2017,
+      "category": "nutrition_general",
+      "populations": [
+        "adults",
+        "athletes"
+      ],
+      "evidence_type": "position_stand",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC5596471?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5596471/pdf/"
+      ],
+      "doi": "10.1186/s12970-017-0189-4",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Timing is secondary to adequate total intake and should not encourage rigid eating."
+    },
+    {
+      "source_id": "issn-diets-body-composition-position-2017",
+      "relative_path": "nutrition_general/ISSN_Diets_Body_Composition_Position_2017.pdf",
+      "title": "International Society of Sports Nutrition Position Stand: Diets and Body Composition",
+      "publisher": "Journal of the International Society of Sports Nutrition",
+      "publication_year": 2017,
+      "category": "nutrition_general",
+      "populations": [
+        "adults",
+        "athletes"
+      ],
+      "evidence_type": "position_stand",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/",
+      "download_urls": [
+        "https://europepmc.org/articles/PMC5470183?pdf=render",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC5470183/pdf/"
+      ],
+      "doi": "10.1186/s12970-017-0174-y",
+      "license_name": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "reviewed_by": "GymCoachAI source review",
+      "reviewed_at": "2026-07-25",
+      "expected_sha256": "",
+      "bundled": false,
+      "notes": "Adult sports-nutrition source. The app must reject extreme dieting and body-shaming guidance."
+    }
+  ]
+}
