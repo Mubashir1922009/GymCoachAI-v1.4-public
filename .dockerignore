@@ -9,12 +9,12 @@
 node_modules
 web/node_modules
 web/.next
-vector_db
+vector_db/**/*.db-wal
+vector_db/**/*.db-shm
 logs
 evaluation_reports
 data/*.db*
 data/*.sqlite*
-data/knowledge_index_manifest.json
 data/pdfs/**/*.pdf
 !data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf
 docs/screenshots

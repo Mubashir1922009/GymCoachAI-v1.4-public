@@ -1,5 +1,7 @@
 FROM python:3.14.6-slim
 
+LABEL org.opencontainers.image.source="https://github.com/Mubashir1922009/GymCoachAI-v1.4-public"
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHON_DOTENV_DISABLED=1 \
@@ -26,17 +28,20 @@ COPY data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf ./data/pdf
 COPY prompts ./prompts
 COPY storage ./storage
 COPY tools ./tools
+COPY deploy ./deploy
+COPY vector_db ./immutable_vector_db
+COPY data/knowledge_index_manifest.json ./immutable_data/knowledge_index_manifest.json
 
-RUN mkdir -p /var/lib/gymcoach/data/pdfs /var/lib/gymcoach/vector_db /var/lib/gymcoach/huggingface \
-    && cp /app/data/pdfs/Physical_Fitness_Exercise_Self-Efficacy_and_Qualit.pdf /var/lib/gymcoach/data/pdfs/ \
-    && chown -R gymcoach:gymcoach /var/lib/gymcoach
+RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('all-MiniLM-L6-v2').save_pretrained('/app/embedding_model')"
 
 USER gymcoach
 
-ENV GYMCOACH_RUNTIME_DATA_DIR=/var/lib/gymcoach/data \
-    GYMCOACH_VECTOR_DB_DIR=/var/lib/gymcoach/vector_db \
-    HF_HOME=/var/lib/gymcoach/huggingface
+ENV GYMCOACH_RUNTIME_DATA_DIR=/tmp/gymcoach/data \
+    GYMCOACH_VECTOR_DB_DIR=/tmp/gymcoach/vector_db \
+    GYMCOACH_EMBEDDING_MODEL=/app/embedding_model \
+    HF_HOME=/tmp/gymcoach/huggingface \
+    ANONYMIZED_TELEMETRY=FALSE
 
-EXPOSE 8000
+EXPOSE 8080
 
-CMD ["python", "-m", "uvicorn", "api.main:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers"]
+CMD ["python", "deploy/cloud_run_start.py"]
