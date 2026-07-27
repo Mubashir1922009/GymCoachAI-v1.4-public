@@ -191,6 +191,24 @@ EMBEDDING_MODEL = clean_environment_value(
     "GYMCOACH_EMBEDDING_MODEL",
     default="all-MiniLM-L6-v2",
 )
+RAG_BACKEND = clean_environment_value(
+    "GYMCOACH_RAG_BACKEND",
+    default="local",
+).casefold()
+if RAG_BACKEND not in {"local", "lightweight"}:
+    raise RuntimeError("GYMCOACH_RAG_BACKEND must be local or lightweight.")
+LIGHTWEIGHT_RAG_DIR = Path(
+    os.getenv(
+        "GYMCOACH_LIGHTWEIGHT_RAG_DIR",
+        str(PROJECT_ROOT / "data" / "lightweight_rag"),
+    )
+).expanduser()
+LIGHTWEIGHT_MODEL_DIR = Path(
+    os.getenv(
+        "GYMCOACH_LIGHTWEIGHT_MODEL_DIR",
+        str(PROJECT_ROOT / "models" / "all-MiniLM-L6-v2-onnx"),
+    )
+).expanduser()
 
 COLLECTION_NAME = "gym_knowledge"
 CHROMA_COLLECTION_NAME = COLLECTION_NAME

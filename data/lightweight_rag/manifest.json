@@ -1,0 +1,17 @@
+{
+  "chunk_count": 7541,
+  "chunks_file": "chunks.jsonl",
+  "chunks_sha256": "56cf87d70b619bb9d58da0b2fe0683af0600f004478969bb1db9e2a9d5567714",
+  "distance_metric": "cosine",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "index_version": "1.4.1-1",
+  "schema_version": 1,
+  "source_count": 25,
+  "source_index_fingerprint": "ad03a90285700be3116096e64ca53a0bb5f56f41bce24eb422b9aef9ad63bbe5",
+  "vector_dimension": 384,
+  "vector_dtype": "float32",
+  "vectors_file": "vectors.npy",
+  "vectors_normalized": true,
+  "vectors_sha256": "41e67eae94896beabea597ff6ac4ba9ad9761b71a24b460021db7bc122a8e53a"
+}

@@ -8,6 +8,8 @@ from urllib.parse import urlsplit
 
 from config.settings import (
     KNOWLEDGE_INDEX_MANIFEST_PATH,
+    LIGHTWEIGHT_RAG_DIR,
+    RAG_BACKEND,
     VECTOR_DB_DIR,
     get_runtime_configuration,
 )
@@ -206,6 +208,11 @@ def coach_response(
 
 def trusted_index_present() -> bool:
     try:
+        if RAG_BACKEND == "lightweight":
+            from core.lightweight_retrieval import StaticVectorIndex
+
+            index = StaticVectorIndex.load(Path(LIGHTWEIGHT_RAG_DIR))
+            return bool(index.manifest.source_index_fingerprint)
         from core.knowledge_index import load_index_manifest
 
         manifest = load_index_manifest(Path(KNOWLEDGE_INDEX_MANIFEST_PATH))
