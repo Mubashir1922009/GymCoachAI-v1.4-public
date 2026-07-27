@@ -52,7 +52,7 @@ jobs:
       GYMCOACH_PROXY_SHARED_SECRET: ci-only-placeholder-not-a-live-secret-123456
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: npm
