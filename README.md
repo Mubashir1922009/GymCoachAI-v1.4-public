@@ -118,7 +118,7 @@ More detail: [architecture](docs/V1_4_ARCHITECTURE.md),
 
 Prerequisites:
 
-- Python 3.14.6
+- Python 3.14.x
 - Node.js 20.9 or newer
 - Git
 

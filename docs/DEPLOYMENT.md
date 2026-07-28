@@ -106,6 +106,11 @@ bundle gate passes. The production dependency installation uses root
 `requirements-vercel.txt`. Heavy local, index-building, CI, and container
 dependencies live in `requirements-local.txt` and are excluded from Vercel.
 
+The Vercel path pins `.python-version` to 3.14.3 because the current remote
+builder uses uv 0.10.11, whose frozen managed-Python catalog predates Python
+3.14.4–3.14.6. The heavyweight container remains independently pinned to
+Python 3.14.6.
+
 Required server-only configuration:
 
 ```text
