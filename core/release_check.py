@@ -8,7 +8,7 @@ from typing import Iterable
 
 from config.settings import APP_NAME, APP_VERSION, PROJECT_ROOT
 _RELEASE_VERSION_PATTERN = re.compile(r"^\d+\.\d+\.\d+$")
-_EXPECTED_RELEASE_VERSION = "1.4.0"
+_EXPECTED_RELEASE_VERSION = "1.4.1"
 _SECRET_PATTERNS = (
     re.compile(r"sk-or-v1-[A-Za-z0-9_-]{20,}"),
     re.compile(r"tvly-[A-Za-z0-9_-]{20,}"),
@@ -31,6 +31,7 @@ _REQUIRED_FILES = (
     ".github/workflows/ci.yml",
     "Dockerfile.api",
     "requirements.txt",
+    "requirements-local.txt",
     "app/streamlit_app.py",
     "config/settings.py",
     "core/agent.py",
@@ -46,15 +47,22 @@ _REQUIRED_FILES = (
     "docs/DEPLOYMENT.md",
     "docs/RELEASE_CHECKLIST.md",
     "docs/SCHOLARSHIP_DEMO.md",
-    "api/main.py",
+    "api/index.py",
     "api/schemas.py",
     "api/security.py",
     "api/service.py",
     "web/package.json",
     "web/package-lock.json",
     "web/app/api/coach/route.ts",
+    "web/app/api/feedback/route.ts",
     "web/app/privacy/page.tsx",
     "web/app/terms/page.tsx",
+    "web/components/feedback-panel.tsx",
+    "web/data/approved_reviews.json",
+    "docs/FEEDBACK_MODERATION.md",
+    ".vercelignore",
+    "vercel.json",
+    "requirements-vercel.txt",
 )
 
 _REQUIRED_GITIGNORE_ENTRIES = (
@@ -187,9 +195,9 @@ def _check_version_consistency(project_root: Path) -> ReleaseCheck:
         and _EXPECTED_RELEASE_VERSION in changelog
     )
     detail = (
-        "Python, API, web package, README, and changelog use 1.4.0."
+        f"Python, API, web package, README, and changelog use {_EXPECTED_RELEASE_VERSION}."
         if passed
-        else "One or more public release surfaces do not use 1.4.0."
+        else f"One or more public release surfaces do not use {_EXPECTED_RELEASE_VERSION}."
     )
     return ReleaseCheck("Version consistency", passed, detail)
 
@@ -232,27 +240,42 @@ def _check_gitignore(project_root: Path) -> ReleaseCheck:
 
 
 def _check_requirements(project_root: Path) -> ReleaseCheck:
-    requirements_path = project_root / "requirements.txt"
+    production_path = project_root / "requirements.txt"
+    local_path = project_root / "requirements-local.txt"
 
     try:
-        text = requirements_path.read_text(encoding="utf-8")
+        production_text = production_path.read_text(encoding="utf-8")
+        local_text = local_path.read_text(encoding="utf-8")
     except (OSError, UnicodeError):
         return ReleaseCheck(
             "Requirements encoding",
             False,
-            "requirements.txt is missing or is not valid UTF-8.",
+            "Production or local requirements are missing or not valid UTF-8.",
         )
 
-    lines = [
+    production_lines = [
         line.strip()
-        for line in text.splitlines()
+        for line in production_text.splitlines()
         if line.strip() and not line.lstrip().startswith("#")
     ]
-    passed = bool(lines)
+    local_lines = [
+        line.strip()
+        for line in local_text.splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    ]
+    forbidden = ("torch", "transformers", "sentence-transformers", "chromadb")
+    normalized_production = "\n".join(production_lines).casefold()
+    passed = bool(production_lines and local_lines) and not any(
+        package in normalized_production for package in forbidden
+    )
     detail = (
-        f"requirements.txt is UTF-8 with {len(lines)} dependency entries."
+        (
+            "Production requirements are lightweight "
+            f"({len(production_lines)} direct entries); local requirements "
+            f"preserve {len(local_lines)} development entries."
+        )
         if passed
-        else "requirements.txt contains no dependency entries."
+        else "The production/local requirements split is missing or contains a forbidden production package."
     )
     return ReleaseCheck("Requirements encoding", passed, detail)
 

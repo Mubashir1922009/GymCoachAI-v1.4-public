@@ -1,7 +1,7 @@
-# GymCoachAI v1.4.0 release checklist
+# GymCoachAI v1.4.1 release checklist
 
-Run from the repository root. Do not create tag `v1.4.0` or call the project
-launched until the public URLs pass section 9.
+Run from the repository root. Do not create tag `v1.4.1` or call the project
+launched until the public URLs pass section 10.
 
 ## 1. External owner gates
 
@@ -11,8 +11,7 @@ launched until the public URLs pass section 9.
 - [x] Choose a software license, or retain the temporary all-rights-reserved
   notice.
 - [x] Approve making the repository/application public.
-- [ ] Approve any paid backend instance or persistent disk after reviewing the
-  current provider price.
+- [x] Require a no-billing Vercel Hobby launch path; no paid backend or persistent disk is approved.
 - [ ] Provide deployment-platform authentication and server-side secrets.
 
 The original private repository remains unchanged. Its history is not reused by
@@ -28,8 +27,9 @@ git ls-files
 ```
 
 Confirm no `.env`, `.env.local`, key, local database/sidecar, downloaded PDF,
-vector index, log, evaluation output, `.venv`, `node_modules`, `.next`, cache, or
-build output is tracked. Confirm the only bundled PDF has documented
+local Chroma index, log, evaluation output, `.venv`, `node_modules`, `.next`, cache, or
+build output is tracked. The approved lightweight static index and ONNX assets
+may be tracked only with exact checksums and redistribution documentation. Confirm the only bundled PDF has documented
 redistribution permission and an exact registry hash.
 
 Do not open or print `.env` during this check.
@@ -70,7 +70,31 @@ Set-Location ..
 All commands must exit zero. Review any full-tree development advisory
 separately; production dependencies must have no high/critical audit finding.
 
-## 5. Evidence gate
+## 5. Lightweight evidence, feedback, and analytics gate
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest `
+  tests.test_lightweight_retrieval `
+  tests.test_v141_feedback_analytics -q
+```
+
+Confirm:
+
+- the lightweight production process imports no Torch, Transformers,
+  SentenceTransformers, or ChromaDB;
+- the static index, ONNX model, checksums, dimension, and citation metadata
+  validate;
+- feedback accepts only rating, category, optional comment, optional display
+  name, and explicit public-review consent through the same-origin server route;
+- feedback does not attach chat, profile, workout, body, health, IP, headers, or
+  provider content;
+- `web/data/approved_reviews.json` contains only manually approved, schema-valid
+  public quotes and begins empty for launch;
+- Umami tracking is allow-listed, property-free, respects Do Not Track, and
+  fails without blocking the app;
+- privacy and moderation documentation match the implementation.
+
+## 6. Evidence gate
 
 ```powershell
 .\.venv\Scripts\python.exe -m core.research_pack verify
@@ -81,21 +105,21 @@ Confirm:
 
 - only approved and permission-confirmed sources are indexed;
 - the active manifest parses and has nonzero source/chunk counts;
-- the deployed Chroma collection matches the manifest;
+- the local Chroma collection and the lightweight static index each match their approved manifests;
 - source title, publisher, year, evidence type, hash, and PDF page survive;
 - browser responses contain matching cited metadata but no raw passages;
 - missing/invalid indexes produce a structured degraded state.
 
-Downloaded PDFs and the generated index remain outside Git.
+Downloaded local PDFs and the generated Chroma index remain outside Git. The approved lightweight static index is checksummed, read-only release data.
 
-## 6. Production-like local smoke test
+## 7. Production-like local smoke test
 
 Run FastAPI without reload:
 
 ```powershell
 $env:PYTHON_DOTENV_DISABLED='1'
 $env:GYMCOACH_PUBLIC_DEMO='0'
-.\.venv\Scripts\python.exe -m uvicorn api.main:app `
+.\.venv\Scripts\python.exe -m uvicorn api.index:app `
   --host 127.0.0.1 --port 8000
 ```
 
@@ -116,7 +140,7 @@ no secret or raw exception in HTML/network/console/log output.
 
 Record each result in the pull request.
 
-## 7. Optional live AI acceptance
+## 8. Optional live AI acceptance
 
 This command can consume OpenRouter and Tavily quota. Run only with explicit
 quota approval and intentionally supplied credentials:
@@ -128,28 +152,30 @@ quota approval and intentionally supplied credentials:
 All 20 cases must be reviewed. Do not weaken safety or citation rules to chase
 an evaluator score. Keep reports ignored.
 
-## 8. Deployment configuration
+## 9. Deployment configuration
 
 - Frontend: Next.js project rooted at `web/`.
-- Backend: `Dockerfile.api`, one process, no development reload.
+- Production backend: lightweight FastAPI/Vercel path using root
+  `requirements.txt`; heavyweight local ML dependencies remain in
+  `requirements-local.txt`.
 - Set provider keys and `GYMCOACH_PROXY_SHARED_SECRET` only in platform secret
   stores.
 - Set `GYMCOACH_PUBLIC_DEMO=1`.
 - Set exact HTTPS `GYMCOACH_CORS_ORIGINS`.
-- Set the Next.js `GYMCOACH_API_URL` to the backend HTTPS URL.
+- Set the Next.js `GYMCOACH_API_URL` to the lightweight backend HTTPS URL.
 - Set a 32+ character matching proxy secret on both services.
-- Attach and initialize approved RAG storage when full evidence is required.
-- Prewarm one stable research request and verify cold-start/index initialization.
+- Package and validate the approved read-only static vector index and ONNX model; no writable persistent RAG storage is required.
+- Prewarm one stable research request and verify cold-start/static-index initialization.
 - Enable a Vercel WAF rate-limit rule for `POST /api/coach`; do not trust
   caller-supplied forwarding headers on other hosts.
 - Verify the Next.js `/api/health` proxy succeeds through the authenticated
   backend `/api/v1/readiness` route.
 - Do not mount or expose the local SQLite database.
 
-Follow `docs/DEPLOYMENT.md`. Creating a paid service or public URL requires
-owner approval.
+Follow `docs/DEPLOYMENT.md`. Creating a public URL requires owner approval;
+creating or upgrading to a paid service is not authorised for this release.
 
-## 9. Production acceptance
+## 10. Production acceptance
 
 Against the public URLs, record pass/fail for:
 
@@ -172,10 +198,16 @@ Against the public URLs, record pass/fail for:
     appears in browser/server output.
 14. 360 px and desktop layouts, keyboard flow, focus, and contrast are usable.
 15. Privacy and terms are reachable from the demo.
+16. Feedback validates empty, overlong, HTML-like, and rate-limited requests.
+17. A successful feedback submission is privately delivered without attached
+    coaching or profile data and records the explicit public-review opt-in.
+18. The community-review section shows the honest empty state or only approved
+    static reviews.
+19. Analytics emits only the documented event names and no event properties.
 
-## 10. Git, pull request, and tag
+## 11. Git, pull request, and tag
 
-Only after sections 1–9 are complete:
+Only after sections 1–10 are complete:
 
 ```powershell
 git diff --check
@@ -191,8 +223,8 @@ CI.
 After production acceptance:
 
 ```powershell
-git tag -a v1.4.0 -m "GymCoachAI v1.4.0 — Public Beta"
-git push origin v1.4.0
+git tag -a v1.4.1 -m "GymCoachAI v1.4.1 — Public Beta"
+git push origin v1.4.1
 ```
 
 Never force-move a published tag. Use a patch version for a later release fix.

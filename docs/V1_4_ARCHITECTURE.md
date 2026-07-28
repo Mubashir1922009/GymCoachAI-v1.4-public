@@ -1,4 +1,4 @@
-# GymCoachAI v1.4.0 Stage 4 architecture
+# GymCoachAI v1.4.1 Stage 4 architecture
 
 ## Release shape
 
@@ -108,20 +108,22 @@ deadlines and the semaphore remain essential.
 
 ## Deployment topology
 
-The prepared topology is:
+The v1.4.1 candidate targets a no-billing Vercel Hobby split:
 
-- Vercel Hobby for the Next.js personal scholarship frontend;
-- a Python/container web service for FastAPI;
-- a paid persistent volume and sufficient memory for the approved Chroma index
-  if full evidence is required;
+- Next.js frontend rooted at `web/`;
+- lightweight FastAPI function using root `requirements.txt`;
+- checksummed read-only static NumPy index;
+- quantized ONNX `all-MiniLM-L6-v2` query encoder;
 - platform-managed server secrets;
-- no public SQLite volume.
+- no Torch, Transformers, SentenceTransformers, ChromaDB, public SQLite, or
+  writable persistent volume in production.
 
-Render Free cannot attach a persistent disk and can discard files on spin-down,
-so it does not satisfy the full evidence acceptance gate. Deployment therefore
-requires an explicit owner hosting/billing decision. See `docs/DEPLOYMENT.md`.
+The heavyweight local Chroma/SentenceTransformer workflow remains available for
+research ingestion, deterministic export, and development. Deployment remains
+blocked until the complete Vercel function measures below the platform limit and
+passes preview/production acceptance. See `docs/DEPLOYMENT.md`.
 
-## Non-goals for v1.4.0
+## Non-goals for v1.4.1
 
 - authentication or secure accounts;
 - public workout persistence;

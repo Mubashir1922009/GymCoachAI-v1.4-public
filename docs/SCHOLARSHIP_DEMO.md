@@ -1,4 +1,4 @@
-# GymCoachAI v1.4.0 — Public Beta / Scholarship Demo
+# GymCoachAI v1.4.1 — Public Beta / Scholarship Demo
 
 ## Why this project matters
 
@@ -84,27 +84,26 @@ repeating the sample workout, while the router avoids irrelevant web search.
 
 ## Measurable verification
 
-Observed locally on 2026-07-27 against the sanitized v1.4.0 release snapshot:
+The verified v1.4.0 rollback baseline passed 695 offline Python tests, 109-file
+Python compilation, 7/7 release readiness, the 20-case evaluation schema, clean
+frontend install/audits, ESLint, strict TypeScript, the Next.js production
+build, a 26-check loopback harness, and true 390px mobile acceptance.
 
-- Python 3.14.6 full offline discovery: **695 passed, 0 failed, 0 errors**.
-- In-memory compilation: **109/109 repository Python files passed**.
-- Release readiness: **7/7 checks passed — READY**.
-- Deterministic evaluation dataset: **20 cases, schema PASS**.
-- Reviewed research pack: **25/25 sources ready**; the active Chroma collection
-  and manifest both contained **7,541 chunks**.
-- Clean npm install/audit: **340 packages audited, 0 vulnerabilities**; the
-  production-only audit also reported zero.
-- ESLint and strict TypeScript: **passed**.
-- Next.js 16.2.12 production build: **passed**; all seven pages/routes were
-  generated or compiled.
-- Production-like loopback HTTP harness: **26/26 checks passed**.
-- Mobile browser emulation: **390px viewport, 390px document/body scroll
-  widths**, with no horizontal overflow.
+The current v1.4.1 checkpoint adds the lightweight production retriever,
+feedback, moderated reviews, and privacy-safe analytics. Its focused evidence is:
 
-Provider credentials were disabled for offline checks, live quota-consuming
-evaluation was not run, Docker was unavailable for a local image build, remote
-Remote CI and production deployment are reported separately and are not claimed
-until their public acceptance checks pass.
+- **37/37** focused lightweight-retrieval, feedback/analytics, API, and release-readiness tests passed;
+- **10/10** focused retrieval relevance/fallback cases passed;
+- mean final-result overlap with Chroma: **0.85**;
+- citation metadata failures: **0**;
+- raw-passage API leakage failures: **0**;
+- changed Python files compiled;
+- changed TypeScript/TSX files passed syntax transpilation.
+
+A clean v1.4.1 npm install, ESLint, strict TypeScript, production build, Vercel
+bundle measurement, remote CI, and production smoke tests are still required.
+Provider credentials remain disabled for offline checks, and the quota-consuming
+live evaluation was not run.
 
 ## Demo walkthrough
 
@@ -135,7 +134,7 @@ dashboard values are explicitly sample or illustrative.
 - no real web workout generation/logging/readiness flow;
 - no formal proof that a citation semantically entails every sentence;
 - a generated model can still be wrong;
-- a complete index must be built as a deployment artifact;
+- the lightweight static index is included and checksummed, but the complete Vercel function bundle is not yet measured;
 - in-memory abuse limits are per backend process;
 - live quality requires provider-quota evaluation and expert human review;
 - no public launch is complete until URLs and production smoke results exist.

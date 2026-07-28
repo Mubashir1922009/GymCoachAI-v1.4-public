@@ -1,3 +1,5 @@
+"""Vercel catch-all and local ASGI entrypoint for the GymCoachAI API."""
+
 from __future__ import annotations
 
 import asyncio
@@ -57,11 +59,11 @@ def _allowed_origins() -> list[str]:
 
 def _request_timeout_seconds() -> float:
     try:
-        value = float(os.getenv("GYMCOACH_API_TIMEOUT_SECONDS", "90"))
+        value = float(os.getenv("GYMCOACH_API_TIMEOUT_SECONDS", "50"))
     except ValueError:
-        return 90.0
+        return 50.0
     if not math.isfinite(value):
-        return 90.0
+        return 50.0
     return min(max(value, 10.0), 180.0)
 
 

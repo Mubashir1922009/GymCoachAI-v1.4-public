@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "python -m pip install --disable-pip-version-check -r requirements.txt",
+  "rewrites": [
+    {
+      "source": "/api/v1/:path*",
+      "destination": "/api/index"
+    }
+  ],
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "{data/knowledge_index_manifest.json,data/lightweight_rag/**,models/all-MiniLM-L6-v2-onnx/**,prompts/**}",
+      "excludeFiles": "{.git/**,.github/**,.next/**,.venv/**,docs/**,evaluation_reports/**,logs/**,tests/**,vector_db/**,web/**,data/pdfs/**,**/__pycache__/**,**/*.pyc,Dockerfile.api,requirements-local.txt}"
+    }
+  }
+}

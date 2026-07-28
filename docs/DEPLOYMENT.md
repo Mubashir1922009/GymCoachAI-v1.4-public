@@ -1,39 +1,32 @@
-# GymCoachAI v1.4.0 deployment
+# GymCoachAI v1.4.1 deployment
 
 ## Chosen launch topology
 
-- **Frontend:** Vercel Hobby, project root `web/`.
-- **Backend:** one Python/container web service built from `Dockerfile.api`.
-- **Evidence:** approved Chroma index on a persistent volume.
+The v1.4.1 candidate targets two Vercel Hobby projects from the same sanitized
+repository:
+
+- **Frontend project:** Next.js, root directory `web/`.
+- **Backend project:** FastAPI, repository root, using the lightweight root
+  `requirements.txt`, the static index in `data/lightweight_rag`, and
+  the ONNX model in `models/all-MiniLM-L6-v2-onnx`.
 - **User data:** stateless public API; no public SQLite mount.
+- **Feedback:** same-origin Next.js route forwarding only allow-listed fields to
+  a free Formspree form.
+- **Analytics:** optional Umami Cloud configuration using public site metadata
+  and property-free custom events.
 
-This is the smallest topology that preserves the existing Next.js and Python
-implementation while keeping provider keys server-side.
+This topology is not considered deployable until a clean Vercel build measures
+the complete uncompressed Python function below the current platform limit and
+confirms the build-time limit. No paid fallback is authorised. The local
+Chroma/SentenceTransformer workflow remains the development and index-export
+path; it is not installed in the Vercel production function.
 
-Vercel Hobby is suitable for a personal, non-commercial scholarship project and
-supports Next.js deployments. Its terms and limits must be reviewed at launch:
-<https://vercel.com/docs/plans/hobby>.
-
-Render is the prepared backend example because it supports Docker, HTTPS,
-health checks, environment secrets, and persistent disks:
-
-- <https://render.com/docs/docker>
-- <https://render.com/docs/web-services>
-- <https://render.com/docs/disks>
-
-Render Free is not the full-evidence target. Free services spin down, lose local
-filesystem changes, and cannot attach persistent disks:
-<https://render.com/docs/free>. A paid service/disk therefore requires explicit
-owner approval. Prices and memory options must be reviewed in the current
-dashboard immediately before creation; this repository does not hardcode a
-stale price.
-
-## Backend container
+## Optional heavyweight container fallback (not authorised for this release)
 
 Build locally:
 
 ```powershell
-docker build -f Dockerfile.api -t gymcoachai-api:1.4.0 .
+docker build -f Dockerfile.api -t gymcoachai-api:1.4.1 .
 ```
 
 Run a credential-free degraded check:
@@ -42,13 +35,13 @@ Run a credential-free degraded check:
 docker run --rm -p 8000:8000 `
   -e PYTHON_DOTENV_DISABLED=1 `
   -e GYMCOACH_PUBLIC_DEMO=0 `
-  gymcoachai-api:1.4.0
+  gymcoachai-api:1.4.1
 ```
 
 The container runs one Uvicorn process without reload and listens on
 `0.0.0.0:8000`.
 
-## Backend secret/configuration values
+## Optional container secret/configuration values
 
 Set in the hosting platform, never in source:
 
@@ -74,14 +67,15 @@ paste it into logs, tickets, screenshots, or `NEXT_PUBLIC_` variables.
 Use the host's `PORT` override if required:
 
 ```text
-python -m uvicorn api.main:app --host 0.0.0.0 --port $PORT
+python -m uvicorn api.index:app --host 0.0.0.0 --port $PORT
 ```
 
-## Evidence volume initialization
+## Optional heavyweight Chroma volume initialization
 
-The public acceptance gate requires a verified non-empty index. Mount persistent
-storage at `/var/lib/gymcoach` and run a controlled one-off initialization in
-the same runtime/volume:
+This section applies only to a future owner-approved heavyweight container
+deployment. It is not used by the no-billing v1.4.1 Vercel candidate. For that
+fallback, mount persistent storage at `/var/lib/gymcoach` and run a controlled
+one-off initialization in the same runtime/volume:
 
 ```text
 python -m core.research_pack install --build
@@ -104,6 +98,43 @@ Before doing so:
 If the index is absent or invalid, the service remains safely degraded but does
 not meet the full launch acceptance criteria.
 
+## Vercel lightweight FastAPI backend
+
+Create a separate Vercel project rooted at the repository root only after the
+bundle gate passes. The production dependency installation uses root
+`requirements.txt`, which is byte-identical to the auditable
+`requirements-vercel.txt`. Heavy local, index-building, CI, and container
+dependencies live in `requirements-local.txt` and are excluded from Vercel.
+
+The Vercel path selects the supported Python 3.14 minor with
+`.python-version`. Do not pin an exact 3.14 patch: Vercel's build and function
+images can carry different installed patch releases, and runtime-managed
+Python downloads are disabled. The heavyweight container remains
+independently pinned to Python 3.14.6.
+
+`vercel.json` rewrites `/api/v1/:path*` to the single `api/index.py` function
+so FastAPI receives the original versioned API path while Vercel retains one
+auditable function bundle.
+
+The default 50-second API envelope and 25-second answer-provider deadline keep
+safe provider fallback inside the 60-second Hobby function duration.
+
+Required server-only configuration:
+
+```text
+PYTHON_DOTENV_DISABLED=1
+OPENROUTER_API_KEY=<secret>
+TAVILY_API_KEY=<secret>
+GYMCOACH_PUBLIC_DEMO=1
+GYMCOACH_RAG_BACKEND=lightweight
+GYMCOACH_PROXY_SHARED_SECRET=<same random 32+ character secret as Next.js>
+GYMCOACH_CORS_ORIGINS=https://<frontend-host>
+```
+
+Measure the generated function, including transitive dependencies, source,
+model, tokenizer, and static index. Do not deploy if it exceeds the platform
+limit or imports any heavyweight local-RAG package.
+
 ## Vercel frontend
 
 Create a Vercel project only after public-deployment approval.
@@ -123,6 +154,14 @@ Server-only environment variables:
 ```text
 GYMCOACH_API_URL=https://<backend-host>
 GYMCOACH_PROXY_SHARED_SECRET=<same backend secret>
+FORMSPREE_FORM_ID=<private form identifier>
+```
+
+Optional public, non-secret analytics configuration:
+
+```text
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=<website UUID>
+NEXT_PUBLIC_UMAMI_SCRIPT_URL=https://cloud.umami.is/script.js
 ```
 
 Never create `NEXT_PUBLIC_OPENROUTER_API_KEY`,
@@ -156,12 +195,15 @@ Before adding live URLs to the README:
 5. Run every item in `docs/RELEASE_CHECKLIST.md` section 9.
 6. Record the public frontend and backend health URLs only after all smoke checks
    pass.
+7. Verify a feedback submission is privately delivered and records the explicit
+   public-review consent choice.
+8. Verify analytics sends only allow-listed event names and no custom properties.
 
 ## Rollback
 
 - Vercel: redeploy the last known-good saved deployment.
 - Backend: redeploy the previous immutable Git commit/container tag.
-- Index: preserve the previous validated Chroma collection and manifest until a
-  new build completes; never activate a partially built index.
+- Index: preserve the previous validated lightweight index/model artifacts and
+  checksums until a new build completes; never activate a partial export.
 - Credentials: rotate immediately if exposure is suspected. A code rollback
   does not revoke a leaked key.

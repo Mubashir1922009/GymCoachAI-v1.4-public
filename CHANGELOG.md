@@ -2,6 +2,29 @@
 
 All notable GymCoachAI changes are recorded here.
 
+## 1.4.1 — Lightweight retrieval, feedback, and analytics
+
+### Added
+
+- A production-selectable ONNX + NumPy retrieval path using the same
+  `all-MiniLM-L6-v2` embedding family without Torch, Transformers,
+  SentenceTransformers, or ChromaDB in the Vercel dependency set.
+- A private, server-proxied feedback form with rating, category, optional
+  comment, optional display name, explicit public-review opt-in, validation, body limits, rate limiting,
+  provider timeouts, and sanitized errors.
+- A manually moderated static community-review workflow with an honest empty
+  state and no seeded testimonials.
+- Allow-listed, property-free Umami events with Do Not Track, query/hash
+  exclusion, and failure-safe behaviour.
+
+### Changed
+
+- Public identity is updated to 1.4.1.
+- Privacy and terms now explain feedback delivery, manual review approval, and
+  the exact anonymous analytics event list.
+- The heavyweight local Chroma/SentenceTransformer workflow remains available
+  for research ingestion, index generation, and local development.
+
 ## 1.4.0 — Public Beta / Scholarship Demo
 
 Versions 1.2 and 1.3 were untagged internal development stages; their completed

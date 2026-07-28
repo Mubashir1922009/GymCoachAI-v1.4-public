@@ -14,6 +14,7 @@ from config.settings import (
 
 _WORD_PATTERN = re.compile(r"[a-z0-9]+(?:'[a-z0-9]+)?")
 _SPACE_PATTERN = re.compile(r"\s+")
+_MIN_UNCATEGORIZED_LEXICAL_SUPPORT = 0.25
 
 _STOP_WORDS = frozenset(
     {
@@ -57,6 +58,8 @@ _CATEGORY_TERMS: dict[str, frozenset[str]] = {
         {
             "strength",
             "strong",
+            "stronger",
+            "strengthen",
             "powerlifting",
             "one rep max",
             "1rm",
@@ -150,6 +153,7 @@ _CATEGORY_TERMS: dict[str, frozenset[str]] = {
         {
             "fitness",
             "exercise",
+            "exercises",
             "health",
             "workout",
             "physical activity",
@@ -249,10 +253,14 @@ def _scalar_metadata(raw: Any) -> dict[str, str | int | float | bool]:
 
 
 def infer_query_categories(query: str) -> tuple[str, ...]:
-    cleaned = str(query or "").casefold()
+    cleaned = f" {_normalized_text(query)} "
     matches: list[tuple[int, str]] = []
     for category, phrases in _CATEGORY_TERMS.items():
-        hits = sum(1 for phrase in phrases if phrase in cleaned)
+        hits = sum(
+            1
+            for phrase in phrases
+            if f" {_normalized_text(phrase)} " in cleaned
+        )
         if hits:
             matches.append((hits, category))
     matches.sort(key=lambda item: (-item[0], item[1]))
@@ -260,10 +268,13 @@ def infer_query_categories(query: str) -> tuple[str, ...]:
 
 
 def infer_query_populations(query: str) -> tuple[str, ...]:
-    cleaned = str(query or "").casefold()
+    cleaned = f" {_normalized_text(query)} "
     matches: list[str] = []
     for population, phrases in _POPULATION_TERMS.items():
-        if any(phrase in cleaned for phrase in phrases):
+        if any(
+            f" {_normalized_text(phrase)} " in cleaned
+            for phrase in phrases
+        ):
             matches.append(population)
     return tuple(matches)
 
@@ -455,6 +466,15 @@ def rerank_candidates(
                 final_score=final,
             )
         )
+
+    if (
+        scored
+        and not query_categories
+        and not query_populations
+        and max(candidate.lexical_score for candidate in scored)
+        < _MIN_UNCATEGORIZED_LEXICAL_SUPPORT
+    ):
+        return ()
 
     scored.sort(key=lambda item: (-item.final_score, item.document_id))
 

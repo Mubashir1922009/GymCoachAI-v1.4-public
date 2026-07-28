@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AnalyticsEvent } from "@/components/analytics-event";
 import { Brand } from "@/components/brand";
+import { FeedbackPanel } from "@/components/feedback-panel";
 import {
   ArrowIcon,
   BookIcon,
@@ -66,6 +68,7 @@ export default function DashboardPage() {
 
   return (
     <main className="app-shell authenticated-shell" id="main-content">
+      <AnalyticsEvent name="dashboard_viewed" />
       <aside className="sidebar">
         <Brand />
         <nav className="side-nav" aria-label="Dashboard navigation">
@@ -74,6 +77,7 @@ export default function DashboardPage() {
           <a href="#workouts"><DumbbellIcon />Workouts</a>
           <a href="#progress"><ChartIcon />Progress</a>
           <a href="#research"><BookIcon />Research</a>
+          <a href="#feedback"><ChatIcon />Feedback</a>
         </nav>
         <div className="sidebar-profile preview-profile">
           <div className="avatar preview-avatar" aria-hidden="true">{profile === undefined ? "…" : profile ? "✓" : "—"}</div>
@@ -156,6 +160,8 @@ export default function DashboardPage() {
             </div>
             <div className="chart-legend"><span><i className="legend-empty" />No data</span></div>
           </section>
+
+          <FeedbackPanel />
         </div>
       </section>
       <nav className="mobile-nav" aria-label="Mobile dashboard navigation">
@@ -163,6 +169,7 @@ export default function DashboardPage() {
         <a href="#coach"><ChatIcon /><span>Coach</span></a>
         <a href="#workouts"><DumbbellIcon /><span>Train</span></a>
         <a href="#progress"><ChartIcon /><span>Progress</span></a>
+        <a href="#feedback"><ChatIcon /><span>Feedback</span></a>
       </nav>
     </main>
   );

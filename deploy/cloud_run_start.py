@@ -77,7 +77,7 @@ def main() -> NoReturn:
             sys.executable,
             "-m",
             "uvicorn",
-            "api.main:app",
+            "api.index:app",
             "--host",
             "0.0.0.0",
             "--port",

@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 # =========================================================
 
 APP_NAME = "GymCoachAI"
-APP_VERSION = "1.4.0"
+APP_VERSION = "1.4.1"
 
 
 # =========================================================
@@ -170,7 +170,7 @@ MODEL_NAME = clean_environment_value(
 TEMPERATURE = 0.2
 MAX_CONTEXT_CHARS = 12_000
 OPENROUTER_ROUTER_TIMEOUT_SECONDS = 10.0
-OPENROUTER_ANSWER_TIMEOUT_SECONDS = 55.0
+OPENROUTER_ANSWER_TIMEOUT_SECONDS = 25.0
 OPENROUTER_MAX_ANSWER_TOKENS = 1_200
 
 
@@ -191,6 +191,24 @@ EMBEDDING_MODEL = clean_environment_value(
     "GYMCOACH_EMBEDDING_MODEL",
     default="all-MiniLM-L6-v2",
 )
+RAG_BACKEND = clean_environment_value(
+    "GYMCOACH_RAG_BACKEND",
+    default="local",
+).casefold()
+if RAG_BACKEND not in {"local", "lightweight"}:
+    raise RuntimeError("GYMCOACH_RAG_BACKEND must be local or lightweight.")
+LIGHTWEIGHT_RAG_DIR = Path(
+    os.getenv(
+        "GYMCOACH_LIGHTWEIGHT_RAG_DIR",
+        str(PROJECT_ROOT / "data" / "lightweight_rag"),
+    )
+).expanduser()
+LIGHTWEIGHT_MODEL_DIR = Path(
+    os.getenv(
+        "GYMCOACH_LIGHTWEIGHT_MODEL_DIR",
+        str(PROJECT_ROOT / "models" / "all-MiniLM-L6-v2-onnx"),
+    )
+).expanduser()
 
 COLLECTION_NAME = "gym_knowledge"
 CHROMA_COLLECTION_NAME = COLLECTION_NAME

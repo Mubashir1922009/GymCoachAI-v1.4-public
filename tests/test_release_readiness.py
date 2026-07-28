@@ -15,7 +15,7 @@ from core.research_pack import RESEARCH_PACK_USER_AGENT
 
 class ReleaseReadinessTests(unittest.TestCase):
     def test_application_version_is_stable_semver(self) -> None:
-        self.assertEqual(APP_VERSION, "1.4.0")
+        self.assertEqual(APP_VERSION, "1.4.1")
 
     def test_research_downloader_identifies_current_version(self) -> None:
         self.assertIn(f"GymCoachAI/{APP_VERSION}", RESEARCH_PACK_USER_AGENT)
@@ -144,7 +144,7 @@ class ReleaseReadinessTests(unittest.TestCase):
 
         self.assertIn("unittest discover", checklist)
         self.assertIn("-m core.release_check", checklist)
-        self.assertIn("git tag -a v1.4.0", checklist)
+        self.assertIn("git tag -a v1.4.1", checklist)
         self.assertIn("npm run typecheck", checklist)
 
     def test_gitignore_protects_private_runtime_paths(self) -> None:

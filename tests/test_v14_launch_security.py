@@ -9,7 +9,7 @@ from unittest.mock import AsyncMock, Mock, patch
 
 from fastapi.testclient import TestClient
 
-from api.main import _allowed_origins, _request_timeout_seconds, app
+from api.index import _allowed_origins, _request_timeout_seconds, app
 from api.security import (
     SlidingWindowRateLimiter,
     client_rate_key,
@@ -28,7 +28,7 @@ class V14LaunchSecurityTests(unittest.TestCase):
 
     def test_oversized_body_is_rejected_before_coach(self) -> None:
         body = json.dumps({"question": "x" * 40_000})
-        with patch("api.main.coach_response") as mocked:
+        with patch("api.index.coach_response") as mocked:
             response = self.client.post(
                 "/api/v1/coach",
                 content=body,
@@ -44,7 +44,7 @@ class V14LaunchSecurityTests(unittest.TestCase):
             yield b"x" * 40_000
             yield b'"}'
 
-        with patch("api.main.coach_response") as mocked:
+        with patch("api.index.coach_response") as mocked:
             response = self.client.post(
                 "/api/v1/coach",
                 content=body_chunks(),
@@ -55,9 +55,9 @@ class V14LaunchSecurityTests(unittest.TestCase):
 
     def test_public_demo_requires_authorized_server_proxy(self) -> None:
         with (
-            patch("api.main.public_demo_enabled", return_value=True),
-            patch("api.main.proxy_request_authorized", return_value=False),
-            patch("api.main.coach_response") as mocked,
+            patch("api.index.public_demo_enabled", return_value=True),
+            patch("api.index.proxy_request_authorized", return_value=False),
+            patch("api.index.coach_response") as mocked,
         ):
             response = self.client.post(
                 "/api/v1/coach",
@@ -68,18 +68,18 @@ class V14LaunchSecurityTests(unittest.TestCase):
 
     def test_public_readiness_proves_proxy_authentication(self) -> None:
         with (
-            patch("api.main.public_demo_enabled", return_value=True),
-            patch("api.main.proxy_request_authorized", return_value=False),
+            patch("api.index.public_demo_enabled", return_value=True),
+            patch("api.index.proxy_request_authorized", return_value=False),
         ):
             response = self.client.get("/api/v1/readiness")
         self.assertEqual(response.status_code, 401)
 
     def test_public_rate_limit_bypasses_provider(self) -> None:
         with (
-            patch("api.main.public_demo_enabled", return_value=True),
-            patch("api.main.proxy_request_authorized", return_value=True),
-            patch("api.main._rate_limiter.check", return_value=(False, 17)),
-            patch("api.main.coach_response") as mocked,
+            patch("api.index.public_demo_enabled", return_value=True),
+            patch("api.index.proxy_request_authorized", return_value=True),
+            patch("api.index._rate_limiter.check", return_value=(False, 17)),
+            patch("api.index.coach_response") as mocked,
         ):
             response = self.client.post(
                 "/api/v1/coach",
@@ -92,8 +92,8 @@ class V14LaunchSecurityTests(unittest.TestCase):
 
     def test_concurrency_saturation_does_not_start_provider_work(self) -> None:
         with (
-            patch("api.main._coach_semaphore") as semaphore,
-            patch("api.main.coach_response") as mocked,
+            patch("api.index._coach_semaphore") as semaphore,
+            patch("api.index.coach_response") as mocked,
         ):
             semaphore.acquire = AsyncMock(side_effect=TimeoutError)
             response = self.client.post(
@@ -108,10 +108,10 @@ class V14LaunchSecurityTests(unittest.TestCase):
         marker = "sk-or-v1-" + "never-return-this-secret-value"
         with (
             patch(
-                "api.main.coach_response",
+                "api.index.coach_response",
                 side_effect=RuntimeError(marker),
             ),
-            self.assertLogs("api.main", level="ERROR") as captured,
+            self.assertLogs("api.index", level="ERROR") as captured,
         ):
             response = self.client.post(
                 "/api/v1/coach",
@@ -125,9 +125,9 @@ class V14LaunchSecurityTests(unittest.TestCase):
 
     def test_api_timeout_configuration_rejects_non_finite_values(self) -> None:
         for configured, expected in (
-            ("nan", 90.0),
-            ("inf", 90.0),
-            ("invalid", 90.0),
+            ("nan", 50.0),
+            ("inf", 50.0),
+            ("invalid", 50.0),
             ("-5", 10.0),
             ("999", 180.0),
             ("45", 45.0),
@@ -149,7 +149,7 @@ class V14LaunchSecurityTests(unittest.TestCase):
             "sources": [],
             "error": None,
         }
-        with patch("api.main.coach_response", return_value=expected):
+        with patch("api.index.coach_response", return_value=expected):
             response = self.client.post(
                 "/api/v1/coach",
                 json={"question": "How should I start?"},

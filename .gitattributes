@@ -4,6 +4,7 @@
 *.md text eol=lf
 *.txt text eol=lf
 *.json text eol=lf
+*.jsonl text eol=lf
 *.yaml text eol=lf
 *.yml text eol=lf
 *.ts text eol=lf
@@ -12,3 +13,5 @@
 *.mjs text eol=lf
 *.pdf binary
 *.png binary
+*.npy binary
+*.onnx binary

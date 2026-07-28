@@ -86,6 +86,12 @@ class RouterCompatibilityTests(unittest.TestCase):
         self.assertEqual(route, "both")
         mocked.assert_not_called()
 
+    def test_explicit_strength_intent_routes_to_rag_without_provider(self) -> None:
+        with patch.object(router, "ask_llm_json") as mocked:
+            route = router.decide_route("How do I get stronger?")
+        self.assertEqual(route, "rag")
+        mocked.assert_not_called()
+
 
 if __name__ == "__main__":
     unittest.main()

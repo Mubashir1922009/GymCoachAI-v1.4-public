@@ -1,6 +1,6 @@
 # Curated Research Pack
 
-GymCoachAI v1.4.0 uses a reviewable 25-source catalog instead of collecting random
+GymCoachAI v1.4.1 uses a reviewable 25-source catalog instead of collecting random
 fitness files. The catalog is stored in `data/research_pack.json`.
 
 ## What is included

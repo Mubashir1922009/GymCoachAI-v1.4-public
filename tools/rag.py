@@ -3,7 +3,10 @@ from __future__ import annotations
 from typing import Any
 
 from config.settings import (
+    LIGHTWEIGHT_MODEL_DIR,
+    LIGHTWEIGHT_RAG_DIR,
     RAG_CANDIDATE_MULTIPLIER,
+    RAG_BACKEND,
     RAG_MAX_CANDIDATES,
     TOP_K,
 )
@@ -29,11 +32,20 @@ def search_documents(query: str, k: int = TOP_K) -> list[dict[str, Any]]:
         return []
 
     result_limit = max(1, int(k))
-    results = get_knowledge_base().query(
-        query_texts=[cleaned_query],
-        n_results=_candidate_limit(result_limit),
-        include=["documents", "metadatas", "distances"],
-    )
+    candidate_limit = _candidate_limit(result_limit)
+    if RAG_BACKEND == "lightweight":
+        from core.lightweight_retrieval import get_lightweight_retriever
+
+        results = get_lightweight_retriever(
+            LIGHTWEIGHT_RAG_DIR,
+            LIGHTWEIGHT_MODEL_DIR,
+        ).query(cleaned_query, limit=candidate_limit)
+    else:
+        results = get_knowledge_base().query(
+            query_texts=[cleaned_query],
+            n_results=candidate_limit,
+            include=["documents", "metadatas", "distances"],
+        )
 
     candidates = parse_chroma_results(results)
     ranked = rerank_candidates(

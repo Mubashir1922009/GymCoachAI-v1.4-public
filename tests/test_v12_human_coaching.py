@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from api.main import app
+from api.index import app
 from core.agent import _normalize_recent_messages
 from core.profile import normalize_profile, profile_to_prompt
 
@@ -80,7 +80,7 @@ class V12HumanCoachingTests(unittest.TestCase):
             "sources": [],
             "error": None,
         }
-        with patch("api.main.coach_response", return_value=expected) as mocked:
+        with patch("api.index.coach_response", return_value=expected) as mocked:
             response = TestClient(app).post(
                 "/api/v1/coach",
                 json={
@@ -154,7 +154,7 @@ class V12HumanCoachingTests(unittest.TestCase):
         self.assertIn("isolation movement", preview)
 
     def test_dependency_pin_is_compatible_with_fastapi(self) -> None:
-        requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        requirements = (ROOT / "requirements-local.txt").read_text(encoding="utf-8")
         self.assertIn("fastapi==0.128.2", requirements)
         self.assertIn("starlette==0.50.0", requirements)
         self.assertNotIn("starlette==1.3.1", requirements)

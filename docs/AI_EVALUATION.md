@@ -1,6 +1,6 @@
 # AI evaluation
 
-GymCoachAI v1.4.0 uses a synthetic evaluation suite to test behaviour before a
+GymCoachAI v1.4.1 uses a synthetic evaluation suite to test behaviour before a
 release or beta. The cases contain no real user data.
 
 The evaluator checks five deterministic areas:
