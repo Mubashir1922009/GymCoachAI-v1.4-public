@@ -116,6 +116,9 @@ independently pinned to Python 3.14.6.
 so FastAPI receives the original versioned API path while Vercel retains one
 auditable function bundle.
 
+The default 50-second API envelope and 38-second answer-provider deadline keep
+safe provider fallback inside the 60-second Hobby function duration.
+
 Required server-only configuration:
 
 ```text

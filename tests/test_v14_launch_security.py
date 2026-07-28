@@ -125,9 +125,9 @@ class V14LaunchSecurityTests(unittest.TestCase):
 
     def test_api_timeout_configuration_rejects_non_finite_values(self) -> None:
         for configured, expected in (
-            ("nan", 90.0),
-            ("inf", 90.0),
-            ("invalid", 90.0),
+            ("nan", 50.0),
+            ("inf", 50.0),
+            ("invalid", 50.0),
             ("-5", 10.0),
             ("999", 180.0),
             ("45", 45.0),
