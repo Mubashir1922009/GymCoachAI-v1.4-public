@@ -139,6 +139,10 @@ class V141FeedbackAnalyticsTests(unittest.TestCase):
         self.assertIn("vector_db/", ignored)
         self.assertTrue((ROOT / "api" / "index.py").exists())
         self.assertFalse((ROOT / "api" / "main.py").exists())
+        self.assertEqual(
+            config["rewrites"],
+            [{"source": "/api/v1/:path*", "destination": "/api/index"}],
+        )
 
     def test_v141_identity_is_consistent(self) -> None:
         package = json.loads(self.read("package.json"))

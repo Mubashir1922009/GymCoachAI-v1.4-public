@@ -112,6 +112,10 @@ images can carry different installed patch releases, and runtime-managed
 Python downloads are disabled. The heavyweight container remains
 independently pinned to Python 3.14.6.
 
+`vercel.json` rewrites `/api/v1/:path*` to the single `api/index.py` function
+so FastAPI receives the original versioned API path while Vercel retains one
+auditable function bundle.
+
 Required server-only configuration:
 
 ```text
