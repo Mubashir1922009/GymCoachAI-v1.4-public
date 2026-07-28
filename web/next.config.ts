@@ -15,7 +15,12 @@ function analyticsOrigin(): string {
 
 const umamiOrigin = analyticsOrigin();
 const scriptSources = ["'self'", "'unsafe-inline'", umamiOrigin].filter(Boolean).join(" ");
-const connectSources = ["'self'", umamiOrigin].filter(Boolean).join(" ");
+const umamiCollectorOrigin = umamiOrigin === "https://cloud.umami.is"
+  ? "https://gateway.umami.is"
+  : "";
+const connectSources = ["'self'", umamiOrigin, umamiCollectorOrigin]
+  .filter(Boolean)
+  .join(" ");
 
 const contentSecurityPolicy = [
   "default-src 'self'",
