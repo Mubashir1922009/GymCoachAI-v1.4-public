@@ -1,16 +1,33 @@
 import type { NextConfig } from "next";
 
+function analyticsOrigin(): string {
+  const configured = process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL?.trim() || "";
+  if (!configured) return "";
+  try {
+    const parsed = new URL(configured);
+    return parsed.protocol === "https:" && !parsed.username && !parsed.password
+      ? parsed.origin
+      : "";
+  } catch {
+    return "";
+  }
+}
+
+const umamiOrigin = analyticsOrigin();
+const scriptSources = ["'self'", "'unsafe-inline'", umamiOrigin].filter(Boolean).join(" ");
+const connectSources = ["'self'", umamiOrigin].filter(Boolean).join(" ");
+
 const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
   "form-action 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src ${scriptSources}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data:",
   "font-src 'self'",
-  "connect-src 'self'",
+  `connect-src ${connectSources}`,
   "manifest-src 'self'",
 ].join("; ");
 

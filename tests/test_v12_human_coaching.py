@@ -154,7 +154,7 @@ class V12HumanCoachingTests(unittest.TestCase):
         self.assertIn("isolation movement", preview)
 
     def test_dependency_pin_is_compatible_with_fastapi(self) -> None:
-        requirements = (ROOT / "requirements.txt").read_text(encoding="utf-8")
+        requirements = (ROOT / "requirements-local.txt").read_text(encoding="utf-8")
         self.assertIn("fastapi==0.128.2", requirements)
         self.assertIn("starlette==0.50.0", requirements)
         self.assertNotIn("starlette==1.3.1", requirements)

@@ -58,6 +58,8 @@ _CATEGORY_TERMS: dict[str, frozenset[str]] = {
         {
             "strength",
             "strong",
+            "stronger",
+            "strengthen",
             "powerlifting",
             "one rep max",
             "1rm",

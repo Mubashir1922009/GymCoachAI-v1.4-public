@@ -11,7 +11,7 @@ export default function TermsPage() {
 
         <h2>Scope</h2>
         <p>
-          GymCoachAI v1.4 is a beta scholarship demonstration. It provides
+          GymCoachAI v1.4.1 is a beta scholarship demonstration. It provides
           general fitness education, explains training trade-offs, and can
           summarize available evidence. It is not a medical device, emergency
           service, diagnosis tool, licensed coach, physiotherapist, or
@@ -37,13 +37,22 @@ export default function TermsPage() {
           against the original source and qualified professional guidance.
         </p>
 
-        <h2>No public account or tracking</h2>
+        <h2>No public account; limited anonymous measurement</h2>
         <p>
           The web demo stores preferences in the browser and does not create a
           secure account, assign a real workout, record readiness, or persist
           public workout history. Sample workout and recovery cards are
-          illustrative. The private local Streamlit workflow is a separate
-          development mode.
+          illustrative. When configured, anonymous aggregate analytics records
+          only the event names listed in the privacy notice. Feedback is private
+          by default and is never published automatically.
+        </p>
+
+        <h2>Feedback and community reviews</h2>
+        <p>
+          Submit only content you are allowed to share. Do not include private
+          health, contact, school, account, or payment information. The owner
+          may decline, shorten, or remove a public review. Approval is manual, requires the public-review opt-in,
+          and submitting feedback does not guarantee publication.
         </p>
 
         <h2>Acceptable use and rights</h2>
@@ -67,6 +76,7 @@ export default function TermsPage() {
           <Link className="text-link" href="/">Back home</Link>
           <Link className="text-link" href="/privacy">Read privacy notice</Link>
           <Link className="text-link" href="/dashboard">Open demo</Link>
+          <Link className="text-link" href="/dashboard#feedback">Send feedback</Link>
         </nav>
       </article>
     </main>

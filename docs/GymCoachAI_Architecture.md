@@ -1,6 +1,6 @@
 # GymCoachAI architecture
 
-This document is the stable architecture index for GymCoachAI v1.4.0.
+This document is the stable architecture index for GymCoachAI v1.4.1.
 The detailed Stage 4 design is in
 [`V1_4_ARCHITECTURE.md`](V1_4_ARCHITECTURE.md).
 
@@ -15,7 +15,9 @@ The detailed Stage 4 design is in
 | `app/` | Private local Streamlit user interface |
 | `storage/` | Private local SQLite repositories |
 | `data/` | Reviewed registries, evaluation cases, and one licensed bundled source |
-| `vector_db/` | Generated local/deployment Chroma index; never source controlled |
+| `vector_db/` | Generated local Chroma index; never source controlled |
+| `data/lightweight_rag/` | Checksummed read-only static production index |
+| `models/all-MiniLM-L6-v2-onnx/` | Lightweight production query encoder assets |
 
 ## Design rules
 
@@ -31,6 +33,6 @@ The detailed Stage 4 design is in
 
 ## Release boundary
 
-v1.4.0 is a scholarship beta, not medical software or a full multi-user
+v1.4.1 is a scholarship beta, not medical software or a full multi-user
 platform. Authentication, public workout persistence, payments, camera
 analysis, and wearable integrations are outside this release.

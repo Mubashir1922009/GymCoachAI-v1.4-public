@@ -19,7 +19,7 @@ class V12ApiTests(unittest.TestCase):
             return_value={
                 "status": "ok",
                 "app_name": "GymCoachAI",
-                "app_version": "1.4.0",
+                "app_version": "1.4.1",
                 "ai_provider_configured": True,
                 "web_search_configured": True,
                 "trusted_index_present": True,

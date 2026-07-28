@@ -32,11 +32,11 @@ jobs:
           file: Dockerfile.api
           push: true
           tags: |
-            ${{ env.IMAGE_NAME }}:1.4.0
+            ${{ env.IMAGE_NAME }}:1.4.1
             ${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.revision=${{ github.sha }}
-            org.opencontainers.image.version=1.4.0
+            org.opencontainers.image.version=1.4.1
           cache-from: type=gha
           cache-to: type=gha,mode=max

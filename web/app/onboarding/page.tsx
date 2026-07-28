@@ -5,6 +5,7 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowIcon, CheckIcon, DumbbellIcon, SparkIcon } from "@/components/icons";
 import { Brand } from "@/components/brand";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 import {
   defaultCoachProfile,
   readCoachProfile,
@@ -47,6 +48,7 @@ export default function OnboardingPage() {
 
   useEffect(() => {
     let active = true;
+    trackAnalyticsEvent("onboarding_started");
 
     queueMicrotask(() => {
       if (!active) return;
@@ -82,6 +84,7 @@ export default function OnboardingPage() {
     }
     setSaveError("");
     setSaved(true);
+    trackAnalyticsEvent("onboarding_completed");
     window.setTimeout(() => router.push("/dashboard#coach"), 350);
   }
 

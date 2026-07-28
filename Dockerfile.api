@@ -13,8 +13,8 @@ WORKDIR /app
 RUN addgroup --system gymcoach \
     && adduser --system --ingroup gymcoach --home /nonexistent gymcoach
 
-COPY requirements.txt .
-RUN python -m pip install --no-cache-dir -r requirements.txt
+COPY requirements-local.txt .
+RUN python -m pip install --no-cache-dir -r requirements-local.txt
 
 COPY api ./api
 COPY app ./app

@@ -1,4 +1,4 @@
-# GymCoachAI v1.4.0 product design principles
+# GymCoachAI v1.4.1 product design principles
 
 ## Product promise
 

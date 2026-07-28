@@ -4,8 +4,8 @@
 
 This is a tested experimental checkpoint on
 `feature/v1.4.1-lightweight-vercel`. It is not a v1.4.1 release and has not
-been deployed. Application identity intentionally remains 1.4.0 until every
-release gate passes.
+been deployed. The working branch now uses pre-release identity 1.4.1, but it
+must not be tagged or called launched until every release gate passes.
 
 The v1.4.0 public baseline remains recoverable on `main` at
 `6eda9c24e158a27826975898501aa26996afb835`. The original private development
@@ -28,9 +28,37 @@ repository was not modified.
 - Fixed a whole-word category-matching defect (`paint` no longer matches
   `pain`) and added a conservative fallback for uncategorized questions with
   less than 25% lexical support.
+- Preserved and verified the follow-up strength-intent fix: “How do I get
+  stronger?” now maps to the strength category through the whole-word terms
+  `stronger` and `strengthen`.
 - Added a Vercel-only requirements file that does not list Torch,
   Transformers, SentenceTransformers, or ChromaDB.
 - Proved the production query path does not import those four heavy packages.
+- Implemented server-proxied feedback, manual static review moderation,
+  property-free analytics events, privacy/terms updates, and v1.4.1
+  pre-release identity.
+
+## Working-tree reconciliation
+
+The accidental nested `GymCoachAI-v1.4-public` directory was reconciled before
+any commit:
+
+- All 38 nested files were compared against the real repository root by path
+  and SHA-256.
+- 37 intended newer or missing files were merged into the root: the feedback,
+  moderation, approved-review, analytics, privacy, terms, version, release
+  documentation, tests, frontend lockfile, and workflow patches.
+- The nested `core/knowledge_retrieval.py` was an exact duplicate of the
+  already-modified root file, including the strength-intent fix, so it was not
+  copied.
+- No nested file was silently discarded as conflicting source. The reconciled
+  nested container and the temporary 140,507,533-byte
+  `.vercel-python-test` dependency-measurement directory were then removed.
+- The root knowledge-retrieval file retained SHA-256
+  `47d59bbee993e78d9c235127cb95bde34d42a40451937b94755bee802c0373d2`.
+
+No source work was lost, and the original private development repository was
+not read from, written to, committed, or otherwise changed during the repair.
 
 ## Embedding architecture
 
@@ -93,11 +121,11 @@ defined relevance floor but intentionally has small numeric differences.
 
 ## Production dependency split
 
-`requirements.txt` remains the heavyweight local/development and index-building
-environment.
+`requirements-local.txt` preserves the heavyweight local/development,
+container, CI, and index-building environment.
 
-`requirements-vercel.txt` currently lists the direct lightweight runtime
-dependencies:
+Root `requirements.txt` and the audit mirror `requirements-vercel.txt` list the
+same direct lightweight runtime dependencies:
 
 - FastAPI
 - LangGraph
@@ -109,126 +137,127 @@ dependencies:
 - Tavily
 - tokenizers
 
-Before deployment, install this file into an empty target, inspect the full
-transitive dependency tree, and verify that no Torch, Transformers,
-SentenceTransformers, or ChromaDB package is present.
+A clean Windows Python 3.14 target installation contained 4,736 files and
+140,507,618 uncompressed bytes. It contained no Torch, Transformers,
+SentenceTransformers, or ChromaDB distribution. An isolated production-path
+smoke imported the app, loaded the index, returned three complete citations,
+and imported none of those four packages.
 
 ## Feedback architecture
 
-Not implemented in this checkpoint.
+Implemented as a same-origin Next.js server route backed by Formspree when
+`FORMSPREE_FORM_ID` is configured. The browser can send only rating, category,
+optional comment, optional display name, and an explicit
+`allow_public_review` choice. The route enforces JSON/body limits, validation,
+plain-text handling, a provider timeout, sanitized errors, and a per-warm-instance
+hashed-client throttle. It never attaches chat, profile, workout, body, health,
+request-header, or provider content.
 
-The verified no-billing candidate is Formspree Free, called only through a
-server-side Next.js route. Current documented limits are 50 submissions per
-month and 30 days of dashboard submission history. It requires the owner to
-create the free form and configure its identifier in Vercel. Implement:
-
-- 1–5 rating, approved category enum, optional 1,000-character comment, and
-  optional 60-character display name.
-- Server-side trimming, plain-text handling, allow-list validation, body limit,
-  in-memory abuse throttling, timeout, and sanitized errors.
-- A fixed outbound payload containing only those four fields. Never attach
-  chat, answers, profile, workout, body, health, IP, headers, or provider data.
-- Clear success/failure UI in dashboard and footer.
-- Documentation of the provider's retention and quota limitations.
-
-Required server-only environment name: `FORMSPREE_FORM_ID`.
+The verified no-billing candidate is Formspree Free. The owner still needs to
+create the form and configure its identifier in Vercel. Provider quota and
+retention limits must be rechecked immediately before launch.
 
 ## Moderated review workflow
 
-Not implemented in this checkpoint.
-
-1. Feedback arrives privately in Formspree.
-2. The owner manually reviews it.
-3. The owner manually copies only an approved display name, rating, category,
-   short review text, and approval date into `data/approved_reviews.json`.
-4. A schema validator rejects unknown/private fields and HTML-like content.
-5. The frontend renders only that reviewed static file.
-6. With an empty array it must show:
-   `No community reviews yet — be the first to share feedback.`
-
-Never copy email, IP, profile, body, health, chat, workout, or hidden provider
-fields. Do not seed testimonials.
+Implemented with `web/data/approved_reviews.json` and a strict schema validator.
+The file starts empty and the UI shows the honest empty state. Nothing is
+published automatically. A quote may be added only when the submission's
+`allow_public_review` value is true and the quote contains no sensitive or
+identifying information. Exact steps are in `docs/FEEDBACK_MODERATION.md`.
 
 ## Analytics architecture
 
-Not implemented in this checkpoint.
+Implemented with an allow-listed, property-free Umami helper. Automatic page
+tracking is disabled; only the ten documented event names can be sent. The
+script is configured to respect Do Not Track and exclude URL query strings and
+hashes. Analytics failure never blocks the product. No chat, AI answer, profile,
+workout, body, health, name, email, provider payload, or credential fields are
+sent as event properties.
 
-Vercel Hobby Web Analytics was rejected for this release because the current
-Hobby plan does not include custom events. The verified candidate is Umami
-Cloud Hobby: it is free, supports custom events, uses no cookies, and documents
-anonymous collection. Owner account/site creation is required.
-
-Implement a single allow-listed helper that accepts only:
-
-- `homepage_viewed`
-- `onboarding_started`
-- `onboarding_completed`
-- `dashboard_viewed`
-- `coach_question_submitted`
-- `coach_answer_succeeded`
-- `coach_answer_failed`
-- `evidence_panel_opened`
-- `feedback_form_opened`
-- `feedback_submitted`
-
-Send event names only—no event properties. Never call `identify`. Configure
-Do Not Track, exclude query strings/hashes, and fail silently if unavailable.
-The Umami website ID and script URL are public client configuration, not
-credentials:
+The owner still needs to create a no-billing Umami Cloud site and configure:
 
 - `NEXT_PUBLIC_UMAMI_WEBSITE_ID`
 - `NEXT_PUBLIC_UMAMI_SCRIPT_URL`
 
-Update the privacy page with the exact anonymous event list, Umami's
-cookie-free behavior, aggregate browser/device/country limitations, Do Not
-Track behavior, and the fact that analytics failure never blocks the app.
-
 ## Test results
 
-Completed:
+Completed in the v1.4.1 checkpoint and follow-up patch with provider
+credentials disabled:
 
-- 8 lightweight-specific unit tests.
-- 37 focused retrieval, grounding, RAG-contract, and lazy-service tests before
-  the final two threshold assertions; rerun the combined command below.
-- Exact-model ONNX/PyTorch numerical comparison.
-- Ten-case focused relevance/fallback gate.
-- Static export determinism.
-- Lightweight production-path smoke.
-- Confirmed no Chroma, Torch, Transformers, or SentenceTransformers import in
-  the production retrieval process.
+- 8 lightweight retrieval unit tests passed.
+- 9 feedback/analytics/review/version static contract tests passed.
+- Initial handoff command: **17/17 passed**.
+- Expanded retrieval, RAG, grounding, routing, safety, API, bridge, lazy
+  services, feedback/analytics, and release-readiness suite: **151/151 passed**.
+- Post-dependency-split focused suite: **36/36 passed**.
+- Final single-entrypoint Vercel contract suite: **10/10 passed**.
+- Ten-case retrieval relevance/fallback gate: **10/10 passed**.
+- Mean final-result overlap with Chroma: **0.85**.
+- Citation metadata failures: **0**.
+- Raw-passage API leakage failures: **0**.
+- Repository Python compilation passed with generated/dependency directories
+  excluded.
+- Clean frontend `npm ci`, ESLint, strict TypeScript, Next.js production build,
+  and production dependency audit all passed; the audit reported 0
+  vulnerabilities.
+- Release readiness: **7/7 passed — READY** in the verified slim inspection
+  environment.
 
-The full 695-test suite was not run, as instructed.
+The full 695-test suite was not rerun, as instructed.
+The prior 695-test result belongs to the v1.4.0 baseline and remains rollback
+evidence, not a claim about the complete v1.4.1 candidate.
 
 ## Bundle measurement
 
-Not yet measured. Do not deploy until a clean `requirements-vercel.txt`
-installation and `vercel build` produce a complete uncompressed Python
-function below 500 MB. The preferred acceptance target is below 400 MB.
-Measure the actual `.vercel/output/functions/**/*.func` contents, including
-code, model, index, and transitive dependencies.
+Vercel CLI 58.0.0 with `@vercel/python` 6.53.0 completed a local production
+build successfully after the duplicate `api/index.py` entrypoint was removed
+and the include/exclude configuration was applied directly to the existing
+supported `api/main.py` entrypoint.
+
+- Pre-optimization closure reported by the successful build: **295.44 MiB**.
+- Final `api/main.func`: **216,959,182 bytes (206.91 MiB)** across 1,255 files.
+- Acceptance: below the project’s preferred 400 MB target, below Vercel’s
+  documented 500 MB uncompressed limit, and accepted by the builder’s internal
+  225 MiB standard-function packing ceiling.
+- Runtime: Python 3.14, x86_64, 60-second maximum duration.
+- The builder externalized compatible public dependencies and bundled NumPy,
+  ONNX Runtime, and Tiktoken; therefore preview acceptance must measure cold
+  start and confirm runtime dependency installation is reliable.
+- Exact top-level package scan found no Torch, Transformers,
+  SentenceTransformers, or ChromaDB distribution. The only directory named
+  `transformers` is ONNX Runtime’s own internal utility subdirectory.
+- No database, SQLite/WAL/SHM file, log, PDF corpus, `.env`, vector database,
+  virtual environment, `node_modules`, or `.next` artifact was present.
+- Recognizable credential-prefix scanning found only the intentional regular
+  expressions in secret-redaction/release-check source; no credential value
+  was found.
+
+Local post-index-query memory observation was 169,603,072 peak bytes
+(approximately 161.7 MiB), well below the 2 GiB Hobby function memory limit.
+Live Vercel memory and cold-start behavior remain preview gates.
 
 ## Remaining work
 
-1. Run the exact focused commands below and commit this retrieval checkpoint.
-2. Implement feedback and its focused tests.
-3. Implement the empty approved-review file, validator, UI, and moderation
-   documentation.
-4. Implement allow-listed Umami events and privacy documentation.
-5. Run focused backend/frontend safety, API, follow-up-memory, lint, strict
-   TypeScript, compilation, and release-readiness checks.
-6. Only after all feature gates pass, update identity consistently to 1.4.1.
-7. Install slim dependencies into a clean target and inspect the dependency
-   closure.
-8. Run `vercel build`, measure the uncompressed function, and inspect output
-   for secrets and excluded heavy packages.
-9. Deploy only if all gates pass and owner-supplied provider/Vercel
-   configuration is available.
-10. Do not merge, tag, or create a release before live acceptance passes.
+1. Owner creates the no-billing Formspree form and Umami Cloud site and
+   supplies/configures their identifiers through Vercel environment controls.
+2. Configure the required provider keys and proxy secret through Vercel
+   protected environment controls; never put their values in files or chat.
+3. Deploy a preview only after those environment gates are complete.
+4. Verify AVX2/ONNX startup, runtime dependency installation, readiness,
+   authenticated proxy behavior, safety/refusal behavior, feedback, analytics,
+   and mobile acceptance in preview.
+5. Inspect preview logs for secret values, authorization data, raw prompts,
+   provider payloads, tracebacks, local paths, and private information.
+6. Promote to production only after preview passes; then run the documented
+   minimal live acceptance.
+7. Merge, tag, and release only after every live gate passes.
 
 ## Known risks
 
 - AVX2 support must be confirmed in Vercel's Python runtime during preview.
-- The final transitive bundle size is unknown.
+- The build uses Vercel runtime dependency installation to remain within the
+  builder’s standard-function packing ceiling; cold-start duration and network
+  reliability must be verified in preview.
 - Formspree and Umami require owner-created free accounts/configuration.
 - Formspree Free retention is not permanent archive storage; owner email
   delivery/manual moderation is the durable workflow.
@@ -246,37 +275,41 @@ $env:PYTHON_DOTENV_DISABLED='1'
 $env:OPENROUTER_API_KEY=''
 $env:TAVILY_API_KEY=''
 
-C:\Users\HP\Downloads\GymCoachAI\.venv\Scripts\python.exe -m unittest `
+python -m unittest `
   tests.test_lightweight_retrieval `
-  tests.test_rag_retrieval `
-  tests.test_rag `
-  tests.test_grounding_guards `
-  tests.test_lazy_services `
-  -q
+  tests.test_v141_feedback_analytics -q
+python -m core.release_check
 
-C:\Users\HP\Downloads\GymCoachAI\.venv\Scripts\python.exe -m py_compile `
-  core/lightweight_retrieval.py `
-  core/knowledge_retrieval.py `
-  tools/export_static_index.py `
-  tools/rag.py `
-  api/service.py `
-  config/settings.py
-
-git diff --check
-git status --short --branch
+Set-Location web
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+npm run audit:production
+Set-Location ..
 ```
+
+These commands already passed at this checkpoint. Next, create the no-billing
+Formspree form and Umami site and configure identifiers and provider secrets
+only through Vercel environment controls. Then deploy a preview and run the
+focused live acceptance and log review. Do not deploy with missing production
+configuration.
 
 ## Exact continuation prompt
 
 > Continue GymCoachAI v1.4.1 from the latest commit on
 > `feature/v1.4.1-lightweight-vercel`. Read
-> `docs/V1_4_1_HANDOFF.md` completely before acting. Preserve `main` at the
-> v1.4.0 rollback point and do not modify the original private development
-> repository. Do not redo the retrieval migration or full audit. Verify the
-> recorded focused checks, then implement the remaining work in order:
-> server-proxied Formspree Free feedback, static manually approved reviews,
-> allow-listed property-free Umami Cloud Hobby events, focused tests, version
-> 1.4.1 identity, clean slim-dependency inspection, and Vercel bundle
-> measurement. Stop for owner account/site identifiers when required. Do not
-> deploy, merge, tag, release, enable billing, or purchase anything unless every
-> documented gate passes.
+> `docs/V1_4_1_HANDOFF.md` completely. Preserve the v1.4.0 rollback and original
+> private repository. Do not redo the retrieval migration, feedback, reviews,
+> analytics, dependency measurement, local Vercel build, or full audit. The
+> reconciled source, focused suites, clean frontend build, 206.91 MiB Vercel
+> function, and 161.7 MiB local peak-memory observation are recorded as passed.
+> First confirm a clean branch and rerun only checks affected by any new change.
+> Obtain owner-created no-billing Formspree and Umami identifiers and configure
+> them plus provider/proxy secrets only through Vercel protected environment
+> controls. Then deploy a preview, verify cold start/runtime dependency install,
+> readiness, authenticated coaching, evidence, follow-up, safety, extraction
+> refusal, feedback, analytics, mobile layout, and sanitized logs. Promote,
+> merge, tag, and release only after every preview/live gate passes. Never expose
+> secrets, enable billing, approve an upgrade, buy a domain, or create paid
+> infrastructure.

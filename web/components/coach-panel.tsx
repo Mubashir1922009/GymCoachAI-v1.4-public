@@ -13,6 +13,7 @@ import type {
 import type { CoachProfile } from "@/lib/coach-profile";
 import { readCoachProfile } from "@/lib/coach-profile";
 import { previewWorkoutPlanSummary } from "@/lib/preview-data";
+import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const quickPrompts = [
   "Make the sample workout shorter without losing the main goal.",
@@ -103,7 +104,12 @@ function EvidenceList({ sources }: { sources: CoachSource[] }) {
         {sources.map((source) => {
           const safeUrl = safeExternalUrl(source.url);
           return (
-          <details key={`${source.label}-${source.title}-${source.page_number ?? "web"}`}>
+          <details
+            key={`${source.label}-${source.title}-${source.page_number ?? "web"}`}
+            onToggle={(event) => {
+              if (event.currentTarget.open) trackAnalyticsEvent("evidence_panel_opened");
+            }}
+          >
             <summary>
               <span className={`source-label source-${source.kind}`}>{source.label}</span>
               <strong>{source.title}</strong>
@@ -184,6 +190,7 @@ export function CoachPanel() {
       return;
     }
     setQuestion(cleaned);
+    trackAnalyticsEvent("coach_question_submitted");
     setLoading(true);
     setError("");
     setResult(null);
@@ -205,12 +212,14 @@ export function CoachPanel() {
       }
       const coachResult = body as CoachResponse;
       setResult(coachResult);
+      trackAnalyticsEvent("coach_answer_succeeded");
       setConversation((current) => [
         ...current,
         { role: "user", content: cleaned },
         { role: "assistant", content: coachResult.answer },
       ].slice(-8) as ConversationTurn[]);
     } catch (requestError) {
+      trackAnalyticsEvent("coach_answer_failed");
       setError(requestError instanceof Error ? requestError.message : "The coach could not answer right now.");
     } finally {
       setLoading(false);

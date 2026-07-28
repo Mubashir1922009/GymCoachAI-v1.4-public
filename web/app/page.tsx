@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AnalyticsEvent } from "@/components/analytics-event";
 import { ArrowIcon, BookIcon, CheckIcon, ShieldIcon, SparkIcon } from "@/components/icons";
 import { Brand } from "@/components/brand";
 import { weeklyProgress } from "@/lib/preview-data";
@@ -6,6 +7,7 @@ import { weeklyProgress } from "@/lib/preview-data";
 export default function LandingPage() {
   return (
     <main className="site-shell marketing-shell" id="main-content">
+      <AnalyticsEvent name="homepage_viewed" />
       <nav className="topbar container" aria-label="Primary navigation">
         <Brand />
         <div className="nav-links"><a href="#how">How it works</a><a href="#trust">Why trust it</a></div>
@@ -60,7 +62,7 @@ export default function LandingPage() {
       <section className="section trust-section" id="trust"><div className="container trust-layout"><div><span className="kicker">Trust by design</span><h2>A coach that shows its work.</h2><p>Confidence should come from evidence, not a confident tone. GymCoachAI exposes registered source metadata, rejects unsupported citation labels, and admits when evidence or providers are unavailable.</p><Link className="text-link" href="/dashboard">Explore the dashboard <ArrowIcon/></Link></div><div className="source-card"><div className="source-head"><BookIcon/><div><strong>Evidence transparency</strong><span>What a supported answer can show</span></div><span className="verified">Designed in</span></div><p className="source-card-copy">Registered title, publisher, publication year, evidence type, and original PDF page are displayed only when the answer cites that source.</p><div className="citation"><span>No raw PDF passage exposed</span><span>Metadata only</span></div></div></div></section>
 
       <section className="cta-section container"><div><span className="kicker">Scholarship demo</span><h2>Set up coaching preferences in minutes.</h2><p>The public web demo does not create an account, log workouts, or replace medical or professional advice.</p></div><Link className="button button-light" href="/onboarding">Set up my coach <ArrowIcon/></Link></section>
-      <footer className="footer container"><Brand/><p>GymCoachAI v1.4.0 · Stage 4 beta · Educational software, not medical care.</p><nav aria-label="Footer"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><a href="https://github.com/Mubashir1922009/GymCoachAI">GitHub</a></nav></footer>
+      <footer className="footer container"><Brand/><p>GymCoachAI v1.4.1 · Lightweight public beta · Educational software, not medical care.</p><nav aria-label="Footer"><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link><Link href="/dashboard#feedback">Feedback</Link><a href="https://github.com/Mubashir1922009/GymCoachAI-v1.4-public">GitHub</a></nav></footer>
     </main>
   );
 }

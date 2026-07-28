@@ -71,10 +71,10 @@ class SourceSecurityTests(unittest.TestCase):
         self.assertIn(".streamlit/secrets.toml", source)
 
     def test_requirements_file_is_utf8_without_null_bytes(self) -> None:
-        raw = (PROJECT_ROOT / "requirements.txt").read_bytes()
-
-        self.assertNotIn(b"\x00", raw)
-        raw.decode("utf-8")
+        for name in ("requirements.txt", "requirements-local.txt"):
+            raw = (PROJECT_ROOT / name).read_bytes()
+            self.assertNotIn(b"\x00", raw)
+            raw.decode("utf-8")
 
 
 if __name__ == "__main__":
