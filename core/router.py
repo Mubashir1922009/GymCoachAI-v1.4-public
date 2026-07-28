@@ -71,6 +71,12 @@ _STABLE_RESEARCH_MARKERS = (
     "position stand",
     "official guideline",
 )
+_STRENGTH_EVIDENCE_MARKERS = (
+    "get stronger",
+    "build strength",
+    "increase strength",
+    "improve strength",
+)
 
 
 ROUTER_PROMPT = """
@@ -142,6 +148,8 @@ def explicit_evidence_route(question: str) -> RouteName | None:
         marker in normalized for marker in _EXPLICIT_DOCUMENT_MARKERS
     ) or any(
         marker in normalized for marker in _STABLE_RESEARCH_MARKERS
+    ) or any(
+        marker in normalized for marker in _STRENGTH_EVIDENCE_MARKERS
     ) or (
         "approved" in normalized
         and any(marker in normalized for marker in ("research", "source", "document"))
