@@ -1,3 +1,5 @@
+"""Vercel catch-all and local ASGI entrypoint for the GymCoachAI API."""
+
 from __future__ import annotations
 
 import asyncio

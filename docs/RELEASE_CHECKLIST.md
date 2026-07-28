@@ -119,7 +119,7 @@ Run FastAPI without reload:
 ```powershell
 $env:PYTHON_DOTENV_DISABLED='1'
 $env:GYMCOACH_PUBLIC_DEMO='0'
-.\.venv\Scripts\python.exe -m uvicorn api.main:app `
+.\.venv\Scripts\python.exe -m uvicorn api.index:app `
   --host 127.0.0.1 --port 8000
 ```
 

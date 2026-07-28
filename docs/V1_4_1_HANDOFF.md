@@ -212,10 +212,10 @@ evidence, not a claim about the complete v1.4.1 candidate.
 Vercel CLI 58.0.0 with `@vercel/python` 6.53.0 completed a local production
 build successfully after the duplicate `api/index.py` entrypoint was removed
 and the include/exclude configuration was applied directly to the existing
-supported `api/main.py` entrypoint.
+supported `api/index.py` catch-all entrypoint.
 
 - Pre-optimization closure reported by the successful build: **295.44 MiB**.
-- Final `api/main.func`: **216,959,182 bytes (206.91 MiB)** across 1,255 files.
+- Final `api/index.func`: **216,959,182 bytes (206.91 MiB)** across 1,255 files.
 - Acceptance: below the project’s preferred 400 MB target, below Vercel’s
   documented 500 MB uncompressed limit, and accepted by the builder’s internal
   225 MiB standard-function packing ceiling.

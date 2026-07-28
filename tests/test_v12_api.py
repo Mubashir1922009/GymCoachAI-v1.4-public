@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from api.main import app
+from api.index import app
 from api.service import public_sources
 
 
@@ -15,7 +15,7 @@ class V12ApiTests(unittest.TestCase):
 
     def test_health_endpoint_has_no_secret_values(self) -> None:
         with patch(
-            "api.main.health_response",
+            "api.index.health_response",
             return_value={
                 "status": "ok",
                 "app_name": "GymCoachAI",
@@ -41,7 +41,7 @@ class V12ApiTests(unittest.TestCase):
             "sources": [],
             "error": None,
         }
-        with patch("api.main.coach_response", return_value=expected) as mocked:
+        with patch("api.index.coach_response", return_value=expected) as mocked:
             response = self.client.post(
                 "/api/v1/coach",
                 json={"question": "Replace bench press without a barbell."},
@@ -52,7 +52,7 @@ class V12ApiTests(unittest.TestCase):
         self.assertIsNone(mocked.call_args.kwargs["profile"])
 
     def test_empty_question_is_rejected_before_agent(self) -> None:
-        with patch("api.main.coach_response") as mocked:
+        with patch("api.index.coach_response") as mocked:
             response = self.client.post("/api/v1/coach", json={"question": " "})
         self.assertEqual(response.status_code, 422)
         mocked.assert_not_called()

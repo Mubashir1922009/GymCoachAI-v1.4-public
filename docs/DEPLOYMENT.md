@@ -67,7 +67,7 @@ paste it into logs, tickets, screenshots, or `NEXT_PUBLIC_` variables.
 Use the host's `PORT` override if required:
 
 ```text
-python -m uvicorn api.main:app --host 0.0.0.0 --port $PORT
+python -m uvicorn api.index:app --host 0.0.0.0 --port $PORT
 ```
 
 ## Optional heavyweight Chroma volume initialization

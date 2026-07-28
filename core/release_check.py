@@ -47,7 +47,7 @@ _REQUIRED_FILES = (
     "docs/DEPLOYMENT.md",
     "docs/RELEASE_CHECKLIST.md",
     "docs/SCHOLARSHIP_DEMO.md",
-    "api/main.py",
+    "api/index.py",
     "api/schemas.py",
     "api/security.py",
     "api/service.py",

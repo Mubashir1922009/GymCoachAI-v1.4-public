@@ -127,7 +127,7 @@ class V141FeedbackAnalyticsTests(unittest.TestCase):
 
     def test_vercel_backend_uses_only_lightweight_dependencies_and_assets(self) -> None:
         config = json.loads((ROOT / "vercel.json").read_text(encoding="utf-8"))
-        function = config["functions"]["api/main.py"]
+        function = config["functions"]["api/index.py"]
         install = config["installCommand"]
         ignored = (ROOT / ".vercelignore").read_text(encoding="utf-8")
 
@@ -137,7 +137,8 @@ class V141FeedbackAnalyticsTests(unittest.TestCase):
         self.assertNotIn("requirements.txt", function["excludeFiles"])
         self.assertNotIn("\nrequirements.txt\n", f"\n{ignored}\n")
         self.assertIn("vector_db/", ignored)
-        self.assertFalse((ROOT / "api" / "index.py").exists())
+        self.assertTrue((ROOT / "api" / "index.py").exists())
+        self.assertFalse((ROOT / "api" / "main.py").exists())
 
     def test_v141_identity_is_consistent(self) -> None:
         package = json.loads(self.read("package.json"))

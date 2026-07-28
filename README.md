@@ -140,7 +140,7 @@ Add provider credentials only to the ignored root `.env`. Do not add
 Terminal 1:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn api.main:app `
+.\.venv\Scripts\python.exe -m uvicorn api.index:app `
   --host 127.0.0.1 --port 8000
 ```
 
